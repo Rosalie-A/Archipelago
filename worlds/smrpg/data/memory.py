@@ -1,0 +1,1 @@
+rom_name_location = 0x007FC0
