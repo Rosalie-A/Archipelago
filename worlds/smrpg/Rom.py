@@ -3,7 +3,7 @@ import json
 import Utils
 from settings import get_settings
 from worlds.Files import APProcedurePatch, APTokenMixin, APPatchExtension
-from worlds.smrpg.data import memory
+from .data import memory
 
 
 def get_base_rom_as_bytes() -> bytes:
@@ -20,14 +20,23 @@ class SMRPGPatchExtension(APPatchExtension):
         from . import importer
         from randomizer.main import create # noqa
         from randomizer.types.settings import Settings # noqa
+        from randomizer.logic.mappings import _compute_check_bit_mapping # noqa
         settings = Settings()
         settings.set_from_flag_string(patch_dict["Flagstring"])
-        result = create(patch_dict["Seed"], settings, lambda text, value: print(text, value)).get_patch()
+        settings.ap_plando = True
+        settings.placements = patch_dict
+        new_world = create(patch_dict["Seed"], settings, lambda text, value: print(text, value))
+        new_mapping = _compute_check_bit_mapping(new_world)
+        new_chest_mapping = new_mapping[0]
+        for key, value in new_chest_mapping.items():
+            print(f"  {key}: Flag({hex(value[0]).upper().replace("X", "x")}, {value[1]}),")
+        result = new_world.get_patch()
+        rom_data = bytearray(rom)
         for address, data in result._data.items():
-            rom[address:address + len(data)] = data
+            rom_data[address:address + len(data)] = data
         rom_name = bytearray(patch_dict["RomName"], 'utf-8')
-        rom[memory.rom_name_location:memory.rom_name_location + len(rom_name)] = rom_name
-        return rom
+        rom_data[memory.rom_name_location:memory.rom_name_location + len(rom_name)] = rom_name
+        return rom_data
 
 
 class SMRPGProcedurePatch(APProcedurePatch, APTokenMixin):

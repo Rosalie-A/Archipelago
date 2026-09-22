@@ -16,12 +16,12 @@ class LocationNames(StrEnum):
     BANDITS_WAY_DOG_JUMP_CHEST = "Bandit's Way Dog Jump Chest"
     BANDITS_WAY_BOSS_STAR_PIECE = "Bandit's Way Star Piece"
     BARREL_VOLCANO_FIRST_BOSS_FIGHT = "Barrel Volcano First Boss Fight"
-    BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE = "Barrel Volcano First Boss Star Piece"
+    BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE = "Volcano Bridge Star Piece"
     BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_LEFT_CHEST = "Barrel Volcano Second Arrow Sign Room Left Chest"
     BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_RIGHT_CHEST = "Barrel Volcano Second Arrow Sign Room Right Chest"
     BARREL_VOLCANO_STAR_CHEST = "Barrel Volcano Star Chest"
     BARREL_VOLCANO_SECOND_BOSS_FIGHT = "Barrel Volcano Second Boss Fight"
-    BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE = "Barrel Volcano Second Boss Star Piece"
+    BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE = "Volcano Exit Star Piece"
     BARREL_VOLCANO_SECRET_ROOM_LEFT_CHEST = "Barrel Volcano Early Secret Room Left Chest"
     BARREL_VOLCANO_SECRET_ROOM_RIGHT_CHEST = "Barrel Volcano Early Secret Room Right Chest"
     BARREL_VOLCANO_LAVA_POOL_FREESTANDING_FROG_COIN = "Barrel Volcano Lava Pool Freestanding Frog Coin"
@@ -261,8 +261,8 @@ class LocationNames(StrEnum):
     LANDS_END_WHIRLPOOL_1ST_UNDERGROUND_CHEST = "Land's End Whirlpool 1st Underground Chest"
     BELOME_TEMPLE_BOSS_FIGHT = "Belome Temple Boss Fight"
     BELOME_TEMPLE_POSTGAME_BOSS_FIGHT = "Belome Temple Postgame Boss Fight"
-    BELOME_TEMPLE_BOSS_STAR_PIECE = "Belome Temple Boss Star Piece"
-    BELOME_TEMPLE_POSTGAME_BOSS_STAR_PIECE = "Belome Temple Postgame Boss Star Piece"
+    BELOME_TEMPLE_BOSS_STAR_PIECE = "Temple Boss Fight Star Piece"
+    BELOME_TEMPLE_POSTGAME_BOSS_STAR_PIECE = "Temple Boss Fight Star Piece Postgame"
     BELOME_TEMPLE_POSTGAME_PRIZE = "Belome Temple Postgame Prize"
     LANDS_END_TROOPA_CLIMB_SUB_12_SECOND_PRIZE = "Land's End Troopa Climb Sub-12 Second Prize"
     MARIO_SPELL_1 = "Mario Spell 1"
@@ -428,7 +428,7 @@ class LocationNames(StrEnum):
     NIMBUS_LAND_POST_INVASION_OFF_CLOUD_ITEM = "Nimbus Land Post-invasion Off-cloud Item"
     NIMBUS_LAND_SHOP_CHEST = "Nimbus Land Shop Chest"
     NIMBUS_CASTLE_STATUE_KEEPER_BOSS_FIGHT = "Nimbus Castle Statue Keeper Boss Fight"
-    NIMBUS_CASTLE_STATUE_KEEPER_BOSS_STAR_PIECE = "Nimbus Castle Statue Keeper Boss Star Piece"
+    NIMBUS_CASTLE_STATUE_KEEPER_BOSS_STAR_PIECE = "Statue Room Star Piece"
     OUTER_FACTORY_FALLING_AXEM_ROOM_CHEST = "Outer Factory Falling Axem Room Chest"
     OUTER_FACTORY_ROOM_BEHIND_MACHINE_YARID_LEFT_CHEST = "Outer Factory Room Behind Machine Yarid Left Chest"
     OUTER_FACTORY_ROOM_BEHIND_MACHINE_YARID_RIGHT_CHEST = "Outer Factory Room Behind Machine Yarid Right Chest"
@@ -492,7 +492,7 @@ class LocationNames(StrEnum):
     SEASIDE_TOWN_BOSS_STAR_PIECE = "Seaside Beach Star Piece"
     SEASIDE_TOWN_BOSS_PRIZE = "Seaside Town Boss Prize"
     SEASIDE_TOWN_SHED_RESCUE = "Seaside Town Shed Rescue"
-    STAR_HILL_FREESTANDING_STAR_PIECE = "Star Hill Freestanding Star Piece"
+    STAR_HILL_FREESTANDING_STAR_PIECE = "Star Hill Star Piece"
     SUNKEN_SHIP_OUTSIDE_CLONE_ROOM_LEFT_CHEST = "Sunken Ship Outside Clone Room Left Chest"
     SUNKEN_SHIP_OUTSIDE_CLONE_ROOM_RIGHT_CHEST = "Sunken Ship Outside Clone Room Right Chest"
     SUNKEN_SHIP_NEAR_FINAL_BOSS_CHEST = "Sunken Ship Near Final Boss Chest"
@@ -790,7 +790,6 @@ location_name_lookup = {
     LocationNames.OUTER_FACTORY_PIT_BACK_CHEST: "FactoryTreasurePitBackChestLocation",
     LocationNames.OUTER_FACTORY_PIT_FRONT_CHEST: "FactoryTreasurePitFrontChestLocation",
     LocationNames.FACTORY_FINAL_BOSS_FIGHT: "FinalBossFight",
-    LocationNames.FACTORY_FINAL_BOSS_STAR_PIECE: "FinalBossFightStarPiece",
     LocationNames.MOLEVILLE_FIREWORKS_SHOP_FIRST_ITEM: "FireworksShopItemLocation",
     LocationNames.FOREST_MAZE_BOSS_FIGHT: "ForestMazeBossFight",
     LocationNames.FOREST_MAZE_CHARACTER_RECRUIT: "ForestMazeCharacter",
@@ -802,7 +801,6 @@ location_name_lookup = {
     LocationNames.FOREST_MAZE_SECRET_LEFT_CHEST: "ForestMazeSecretLeftChestLocation",
     LocationNames.FOREST_MAZE_SECRET_TOP_MIDDLE_CHEST: "ForestMazeSecretTopMiddleChestLocation",
     LocationNames.FOREST_MAZE_SECRET_TOP_RIGHT_CHEST: "ForestMazeSecretTopRightChestLocation",
-    LocationNames.FOREST_MAZE_BOSS_STAR_PIECE: "ForestMazeStarPiece",
     LocationNames.FOREST_MAZE_BOTTOM_RIGHT_STUMP_CHEST: "ForestMazeUndergroundBottomRightTrunkChestLocation",
     LocationNames.FOREST_MAZE_MIDDLE_LEFT_STUMP_CHEST: "ForestMazeUndergroundMiddleLeftChestLocation",
     LocationNames.FOREST_MAZE_WIGGLER_CHEST: "ForestMazeUndergroundWigglerChestLocation",
@@ -826,7 +824,6 @@ location_name_lookup = {
     LocationNames.MOLEVILLE_MINES_POSTGAME_PRIZE: "InnerMinesPostgameDrop",
     LocationNames.MOLEVILLE_MINES_BEFORE_BOSS_LEFT_CHEST: "InnerMinesSaveBlockChestLocation",
     LocationNames.MOLEVILLE_MINES_SHY_GUY_CART: "InnerMinesShyguyCartLocation",
-    LocationNames.MOLEVILLE_MINES_SECOND_BOSS_STAR_PIECE: "InnerMinesStarPiece",
     LocationNames.MOLEVILLE_MINES_TWO_LEVEL_TRAINTRACK_ROOM_CHEST: "InnerMinesTracksChestLocation",
     LocationNames.SUNKEN_SHIP_NEAR_FINAL_BOSS_CHEST: "InnerShipBeforeBossChestLocation",
     LocationNames.SUNKEN_SHIP_HIDDEN_BOX_ROOM_CHEST: "InnerShipBehindBoxesChestLocation",
@@ -961,7 +958,6 @@ location_name_lookup = {
     LocationNames.MUSHROOM_KINGDOM_VAULT_RIGHT_CHEST_OCCUPIED: "MushroomKingdomOccupiedVaultRight",
     LocationNames.MUSHROOM_KINGDOM_SHOP_BASEMENT_LEFT_CHEST: "MushroomKingdomShopBasementLeft",
     LocationNames.MUSHROOM_KINGDOM_SHOP_BASEMENT_RIGHT_CHEST: "MushroomKingdomShopBasementRight",
-    LocationNames.MUSHROOM_KINGDOM_INVASION_BOSS_STAR_PIECE: "MushroomKingdomStarPiece",
     LocationNames.MUSHROOM_KINGDOM_SHOP_RARE_FROG_COIN_EXCHANGE: "MushroomKingdomStoreExchangeLocation",
     LocationNames.WALLET_REWARD_1: "MushroomKingdomWalletGuyFirstRewardLocation",
     LocationNames.WALLET_REWARD_2: "MushroomKingdomWalletGuySecondRewardLocation",
@@ -1048,7 +1044,6 @@ location_name_lookup = {
     LocationNames.SEA_STARSLAP_ROOM_CHEST: "SeaStarslapRoomChestLocation",
     LocationNames.SEA_WHIRLPOOL_ROOM_CHEST: "SeaWhirlpoolChestLocation",
     LocationNames.SEASIDE_TOWN_BOSS_FIGHT: "SeasideBeachBossFight",
-    LocationNames.SEASIDE_TOWN_BOSS_STAR_PIECE: "SeasideBeachStarPiece",
     LocationNames.SEASIDE_TOWN_BOSS_PRIZE: "SeasideTownBossPrizeLocation",
     LocationNames.SEASIDE_TOWN_SHED_RESCUE: "SeasideTownShedRescueLocation",
     LocationNames.SUNKEN_SHIP_3D_MAZE_PRIZE: "Ship3DMazePuzzle",
@@ -1064,7 +1059,6 @@ location_name_lookup = {
     LocationNames.SUNKEN_SHIP_SHOP_AREA_CHEST: "ShipShopChestLocation",
     LocationNames.SUNKEN_SHIP_TRAMPOLINE_PUZZLE_PRIZE: "ShipTrampolinePuzzle",
     LocationNames.SUNKEN_SHIP_TROOPA_CANNONBALL_PRIZE: "ShipTroopaPuzzleLocation",
-    LocationNames.STAR_HILL_FREESTANDING_STAR_PIECE: "StarHillStarPiece",
     LocationNames.STARTER_CHARACTER_1: "StartingCharacter1",
     LocationNames.STARTER_CHARACTER_2: "StartingCharacter2",
     LocationNames.STARTER_CHARACTER_3: "StartingCharacter3",
@@ -1089,7 +1083,6 @@ location_name_lookup = {
     LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_RIGHT_CHEST: "VolcanoEarlyProgressChestRightLocation",
     LocationNames.BARREL_VOLCANO_STAR_CHEST: "VolcanoEarlyProgressThirdChestLocation",
     LocationNames.BARREL_VOLCANO_SECOND_BOSS_FIGHT: "VolcanoExitBossFight",
-    LocationNames.BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE: "VolcanoExitStarPiece",
     LocationNames.BARREL_VOLCANO_SECRET_ROOM_LEFT_CHEST: "VolcanoLavaCoveLeftChestLocation",
     LocationNames.BARREL_VOLCANO_SECRET_ROOM_RIGHT_CHEST: "VolcanoLavaCoveRightChestLocation",
     LocationNames.BARREL_VOLCANO_LAVA_POOL_FREESTANDING_FROG_COIN: "VolcanoLavaPoolLocation",
@@ -1209,6 +1202,46 @@ location_name_lookup = {
     LocationNames.MIMIC_CHEST_1_STAR_PIECE: "Mimic1StarPiece",
     LocationNames.MIMIC_CHEST_2_STAR_PIECE: "Mimic2StarPiece",
     LocationNames.MIMIC_CHEST_3_STAR_PIECE: "Mimic3StarPiece",
+    # LocationNames.BANDITS_WAY_BOSS_STAR_PIECE: "BanditsWayStarPiece",
+    # LocationNames.BEAN_VALLEY_BOSS_STAR_PIECE: "BeanValleyPlanterStarPiece",
+    # LocationNames.BOOSTER_TOWER_BALCONY_BOSS_STAR_PIECE: "BoosterTowerBalconyStarPiece",
+    # LocationNames.BOOSTER_TOWER_CURTAIN_ROOM_BOSS_STAR_PIECE: "BoosterTowerIndoorStarPiece",
+    # LocationNames.BOOSTER_TOWER_POSTGAME_BOSS_STAR_PIECE: "BoosterTowerIndoorStarPieceRemake",
+    # LocationNames.MONSTRO_TOWN_DOJO_POSTGAME_STAR_PIECE: "DojoFifthFightStarPiece",
+    # LocationNames.MONSTRO_TOWN_DOJO_FIRST_FIGHT_STAR_PIECE: "DojoFirstFightStarPiece",
+    # LocationNames.MONSTRO_TOWN_DOJO_FOURTH_FIGHT_STAR_PIECE: "DojoFourthFightStarPiece",
+    # LocationNames.MONSTRO_TOWN_DOJO_SECOND_FIGHT_STAR_PIECE: "DojoSecondFightStarPiece",
+    # LocationNames.MONSTRO_TOWN_DOJO_THIRD_FIGHT_STAR_PIECE: "DojoThirdFightStarPiece",
+    # LocationNames.OUTER_FACTORY_FIRST_BOSS_STAR_PIECE: "FactoryEntranceStarPiece",
+    # LocationNames.OUTER_FACTORY_SECOND_BOSS_STAR_PIECE: "FactoryTransitionStarPiece",
+    # LocationNames.NIMBUS_CASTLE_GIANT_EGG_BOSS_STAR_PIECE: "GiantEggStarPiece",
+    # LocationNames.INNER_FACTORY_FIRST_BOSS_STAR_PIECE: "InnerFactoryFirstFightStarPiece",
+    # LocationNames.INNER_FACTORY_FOURTH_BOSS_STAR_PIECE: "InnerFactoryFourthFightStarPiece",
+    # LocationNames.INNER_FACTORY_SECOND_BOSS_STAR_PIECE: "InnerFactorySecondFightStarPiece",
+    # LocationNames.INNER_FACTORY_THIRD_BOSS_STAR_PIECE: "InnerFactoryThirdFightStarPiece",
+    # LocationNames.MOLEVILLE_MINES_POSTGAME_BOSS_STAR_PIECE: "InnerMinesPostgameStarPiece",
+    # LocationNames.BOWSERS_KEEP_FIRST_BOSS_STAR_PIECE: "KeepAfterObstaclesStarPiece",
+    # LocationNames.BOWSERS_KEEP_SECOND_BOSS_STAR_PIECE: "KeepChandelierStarPiece",
+    # LocationNames.BOWSERS_KEEP_THIRD_BOSS_STAR_PIECE: "KeepFinalStarPiece",
+    # LocationNames.KERO_SEWERS_BOSS_STAR_PIECE: "KeroSewersStarPiece",
+    # LocationNames.LANDS_END_BELOME_TEMPLE_CLOUD_STAR_PIECE: "LandsEndCloudStarPiece",
+    # LocationNames.MARRYMORE_BOSS_STAR_PIECE: "MarrymoreBossFightStarPiece",
+    # LocationNames.MARRYMORE_POSTGAME_BOSS_STAR_PIECE: "MarrymoreBossFightStarPieceRemake",
+    # LocationNames.MONSTRO_TOWN_SEALED_DOOR_STAR_PIECE: "MonstroSealedDoorStarPiece",
+    # LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_STAR_PIECE: "MonstroSealedDoorStarPiecePostgame",
+    # LocationNames.MUSHROOM_WAY_BOSS_STAR_PIECE: "MushroomWayStarPiece",
+    # LocationNames.NIMBUS_LAND_FINAL_BOSS_STAR_PIECE: "NimbusFinalStarPiece",
+    # LocationNames.BOWSERS_KEEP_BATTLE_DOOR_STAR_PIECE: "ObstacleCourseFinalFightStarPiece",
+    # LocationNames.MOLEVILLE_MINES_FIRST_BOSS_STAR_PIECE: "OuterMinesStarPiece",
+    # LocationNames.SUNKEN_SHIP_FINAL_BOSS_STAR_PIECE: "ShipFinalStarPiece",
+    # LocationNames.SUNKEN_SHIP_PASSWORD_BOSS_STAR_PIECE: "ShipPasswordStarPiece",
+    # LocationNames.SUNKEN_SHIP_POSTGAME_BOSS_STAR_PIECE: "ShipPostgameStarPiece",
+    # LocationNames.BELOME_TEMPLE_BOSS_STAR_PIECE: "TempleBossFightStarPiece",
+    # LocationNames.NIMBUS_CASTLE_STATUE_KEEPER_BOSS_STAR_PIECE: "StatueRoomStarPiece",
+    # LocationNames.BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE: "BarrelVolcanoFirstBossStarPiece",
+    LocationNames.INVISIBLE_FLAG_1: "InvisibleFlag1",
+    LocationNames.INVISIBLE_FLAG_2: "InvisibleFlag2",
+    LocationNames.INVISIBLE_FLAG_3: "InvisibleFlag3",
     LocationNames.BANDITS_WAY_BOSS_STAR_PIECE: "BanditsWayStarPiece",
     LocationNames.BEAN_VALLEY_BOSS_STAR_PIECE: "BeanValleyPlanterStarPiece",
     LocationNames.BOOSTER_TOWER_BALCONY_BOSS_STAR_PIECE: "BoosterTowerBalconyStarPiece",
@@ -1221,12 +1254,15 @@ location_name_lookup = {
     LocationNames.MONSTRO_TOWN_DOJO_THIRD_FIGHT_STAR_PIECE: "DojoThirdFightStarPiece",
     LocationNames.OUTER_FACTORY_FIRST_BOSS_STAR_PIECE: "FactoryEntranceStarPiece",
     LocationNames.OUTER_FACTORY_SECOND_BOSS_STAR_PIECE: "FactoryTransitionStarPiece",
+    LocationNames.FACTORY_FINAL_BOSS_STAR_PIECE: "FinalBossFightStarPiece",
+    LocationNames.FOREST_MAZE_BOSS_STAR_PIECE: "ForestMazeStarPiece",
     LocationNames.NIMBUS_CASTLE_GIANT_EGG_BOSS_STAR_PIECE: "GiantEggStarPiece",
     LocationNames.INNER_FACTORY_FIRST_BOSS_STAR_PIECE: "InnerFactoryFirstFightStarPiece",
     LocationNames.INNER_FACTORY_FOURTH_BOSS_STAR_PIECE: "InnerFactoryFourthFightStarPiece",
     LocationNames.INNER_FACTORY_SECOND_BOSS_STAR_PIECE: "InnerFactorySecondFightStarPiece",
     LocationNames.INNER_FACTORY_THIRD_BOSS_STAR_PIECE: "InnerFactoryThirdFightStarPiece",
     LocationNames.MOLEVILLE_MINES_POSTGAME_BOSS_STAR_PIECE: "InnerMinesPostgameStarPiece",
+    LocationNames.MOLEVILLE_MINES_SECOND_BOSS_STAR_PIECE: "InnerMinesStarPiece",
     LocationNames.BOWSERS_KEEP_FIRST_BOSS_STAR_PIECE: "KeepAfterObstaclesStarPiece",
     LocationNames.BOWSERS_KEEP_SECOND_BOSS_STAR_PIECE: "KeepChandelierStarPiece",
     LocationNames.BOWSERS_KEEP_THIRD_BOSS_STAR_PIECE: "KeepFinalStarPiece",
@@ -1236,19 +1272,21 @@ location_name_lookup = {
     LocationNames.MARRYMORE_POSTGAME_BOSS_STAR_PIECE: "MarrymoreBossFightStarPieceRemake",
     LocationNames.MONSTRO_TOWN_SEALED_DOOR_STAR_PIECE: "MonstroSealedDoorStarPiece",
     LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_STAR_PIECE: "MonstroSealedDoorStarPiecePostgame",
+    LocationNames.MUSHROOM_KINGDOM_INVASION_BOSS_STAR_PIECE: "MushroomKingdomStarPiece",
     LocationNames.MUSHROOM_WAY_BOSS_STAR_PIECE: "MushroomWayStarPiece",
     LocationNames.NIMBUS_LAND_FINAL_BOSS_STAR_PIECE: "NimbusFinalStarPiece",
     LocationNames.BOWSERS_KEEP_BATTLE_DOOR_STAR_PIECE: "ObstacleCourseFinalFightStarPiece",
     LocationNames.MOLEVILLE_MINES_FIRST_BOSS_STAR_PIECE: "OuterMinesStarPiece",
+    LocationNames.SEASIDE_TOWN_BOSS_STAR_PIECE: "SeasideBeachStarPiece",
     LocationNames.SUNKEN_SHIP_FINAL_BOSS_STAR_PIECE: "ShipFinalStarPiece",
     LocationNames.SUNKEN_SHIP_PASSWORD_BOSS_STAR_PIECE: "ShipPasswordStarPiece",
     LocationNames.SUNKEN_SHIP_POSTGAME_BOSS_STAR_PIECE: "ShipPostgameStarPiece",
-    LocationNames.BELOME_TEMPLE_BOSS_STAR_PIECE: "TempleBossFightStarPiece",
+    LocationNames.STAR_HILL_FREESTANDING_STAR_PIECE: "StarHillStarPiece",
     LocationNames.NIMBUS_CASTLE_STATUE_KEEPER_BOSS_STAR_PIECE: "StatueRoomStarPiece",
-    LocationNames.BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE: "BarrelVolcanoFirstBossStarPiece",
-    LocationNames.INVISIBLE_FLAG_1: "InvisibleFlag1",
-    LocationNames.INVISIBLE_FLAG_2: "InvisibleFlag2",
-    LocationNames.INVISIBLE_FLAG_3: "InvisibleFlag3",
+    LocationNames.BELOME_TEMPLE_BOSS_STAR_PIECE: "TempleBossFightStarPiece",
+    LocationNames.BELOME_TEMPLE_POSTGAME_BOSS_STAR_PIECE: "TempleBossFightStarPiecePostgame",
+    LocationNames.BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE: "VolcanoBridgeStarPiece",
+    LocationNames.BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE: "VolcanoExitStarPiece",
 }
 
 # from worlds.smrpg import importer
@@ -1265,6 +1303,22 @@ location_name_lookup = {
 #         if "Disperse" in member[0]:
 #             continue
 #         if "Sequence" in member[0]:
+#             continue
+#         if "Shuffle" in member[0]:
+#             continue
+#         if any([num in member[0] for num in string.digits]):
+#             continue
+#         if "StarPieceAvailability" in member[0]:
+#             continue
+#         if "StarPieceHints" in member[0]:
+#             continue
+#         if "StarPieceLocation" in member[0]:
+#             continue
+#         if "StarPiecePrize" in member[0]:
+#             continue
+#         if "StarPiecesRequired" in member[0]:
+#             continue
+#         if "TotalStarPieces" in member[0]:
 #             continue
 #         member_contents = inspect.getmembers(member[1])
 #         words = []
@@ -1284,5 +1338,9 @@ location_name_lookup = {
 #                     words[i] = "Land's"
 #         id_name = " ".join(words).strip()
 #             #id_name = string.capwords(member[1]._id)
-#         print(f"    LocationNames.{LocationNames(id_name).name}: \"{member[0]}\",")
+#         try:
+#             print(f"    LocationNames.{LocationNames(id_name).name}: \"{member[0]}\",")
+#         except ValueError:
+#             print(id_name)
+#             raise
 # print("}")

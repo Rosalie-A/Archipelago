@@ -1,16 +1,16 @@
 from collections import Counter
 
-from worlds.smrpg import SMRPGOptions
-from worlds.smrpg.data.ItemNames import ItemNames
-from worlds.smrpg.data.items import unique_item_data, key_item_data, character_item_data, spell_item_data, ItemData, \
-    remake_unique_item_data, remake_key_item_data, boss_item_data, remake_boss_item_data
+from ..Options import SMRPGOptions
+from .ItemNames import ItemNames
+from .items import unique_item_data, key_item_data, spell_item_data, ItemData, \
+    remake_unique_item_data, remake_key_item_data
 
 def get_vanilla_pool(options: SMRPGOptions):
     vanilla_dict = {
         ItemNames.MUSHROOM: 6,
         ItemNames.COINS_5: 5,
         #ItemNames.FLOWER: 69,
-        ItemNames.FLOWER: 13,
+        ItemNames.FLOWER: 16,
         ItemNames.FLOWER_TAB: 11,
         ItemNames.RECOVERY_MUSHROOM: 26,
         ItemNames.NOTHING: 1,
@@ -49,7 +49,8 @@ def get_vanilla_pool(options: SMRPGOptions):
         ItemNames.FROG_COIN_10: 1,
         ItemNames.FROG_COIN_20: 1,
         ItemNames.BEETLE_BOX_2: 0,
-        ItemNames.BEETLE_BOX: 0
+        ItemNames.BEETLE_BOX: 0,
+        ItemNames.SHINY_STONE: 0
     }
     vanilla_pool = Counter(vanilla_dict)
     return_pool = vanilla_pool.copy()
@@ -76,17 +77,17 @@ def get_vanilla_pool(options: SMRPGOptions):
         return_pool.update(remake_pool)
     return return_pool
 
-from worlds.smrpg import importer
-
-# from randomizer.logic.offset_preview import get_exp_star_blacklist # noqa
-# get_exp_star_blacklist()
-# from randomizer.types.prizelocation import PrizeLocation # noqa
+# from worlds.smrpg import importer
+#
+# from randomizer.logic.progression import prizes # noqa
+# from randomizer.types.prize import StandardPrize # noqa
 # import inspect
 #
-# members = inspect.getmembers(prizelocations)
+# members = inspect.getmembers(prizes)
 # for member in members:
+#     if not "Prize" in member[0]:
+#         continue
 #     member_contents = inspect.getmembers(member[1])
-#     for content in member_contents:
-#         if content[0] == "_originally_held":
-#             if content[1] is not None:
-#                 print(content[1].__name__)
+#     member_names = [member_content[0] for member_content in member_contents]
+#     if "_nickname" not in member_names:
+#         print(member[0])

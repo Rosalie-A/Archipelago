@@ -7,7 +7,7 @@ from .logic import topologies # noqa
 from .. import LocationNames
 
 if TYPE_CHECKING:
-    from worlds.smrpg import SMRPGWorld
+    from .. import SMRPGWorld
 
 
 class SMRPGLocation(Location):
@@ -144,6 +144,12 @@ remake_star_piece_locations: list[LocationNames] = [
     LocationNames.BELOME_TEMPLE_POSTGAME_BOSS_STAR_PIECE,
     LocationNames.MONSTRO_TOWN_DOJO_POSTGAME_STAR_PIECE,
     LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_STAR_PIECE
+]
+
+treasure_seller_locations: list[LocationNames] = [
+    LocationNames.MOLEVILLE_FIRST_TREASURE_SHOP_ITEM,
+    LocationNames.MOLEVILLE_SECOND_TREASURE_SHOP_ITEM,
+    LocationNames.MOLEVILLE_THIRD_TREASURE_SHOP_ITEM,
 ]
 
 slots_blacklist = [

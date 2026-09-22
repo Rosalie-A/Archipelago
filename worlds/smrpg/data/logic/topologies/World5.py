@@ -29,7 +29,7 @@ LandsEnd.locations = [
     InvisibleFlagLocation(LocationNames.LANDS_END_CANNON_FLAG),
     ChestLocation(LocationNames.LANDS_END_CHOW_PIT_LEFT_CHEST),
     ChestLocation(LocationNames.LANDS_END_CHOW_PIT_RIGHT_CHEST),
-    SMRPGLocation(LocationNames.LANDS_END_CLIFF_BUSH_FLAG),
+    InvisibleFlagLocation(LocationNames.LANDS_END_CLIFF_BUSH_FLAG),
     ChestLocation(LocationNames.LANDS_END_FIRST_CHEST),
     ChestLocation(LocationNames.LANDS_END_GROTTO_CORNER_CHEST),
     ChestLocation(LocationNames.LANDS_END_GROTTO_NEAR_SEWER_CHEST),

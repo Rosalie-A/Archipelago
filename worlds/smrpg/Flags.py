@@ -37,7 +37,7 @@ def get_recruitment_flags(options: "SMRPGOptions", world: "SMRPGWorld"):
         "Mario": 8,
         "Toadstool": 16
     }
-    character_value = 1
+    character_value = 0
     for character in world.available_characters:
         character_value += character_values[character]
     character_code = B64_TABLE[character_value]

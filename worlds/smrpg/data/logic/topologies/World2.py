@@ -49,7 +49,7 @@ TadpolePond.connections = [
 ]
 
 TadpolePond.locations = [
-    SMRPGLocation(LocationNames.TADPOLE_CABINET_FLAG),
+    InvisibleFlagLocation(LocationNames.TADPOLE_CABINET_FLAG),
     SMRPGLocation(LocationNames.TADPOLE_POND_CRICKET_JAM_EXCHANGE, [HasCricketPieAndJam]),
     SMRPGLocation(LocationNames.TADPOLE_POND_CRICKET_PIE_EXCHANGE, [HasCricketPie]),
     SMRPGLocation(LocationNames.MELODY_BAY_SONG_1_REWARD),

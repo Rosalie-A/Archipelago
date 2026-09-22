@@ -359,3 +359,16 @@ progression_item_names = [
     ItemNames.SECOND_MIMIC_LAUNCHER,
     ItemNames.THIRD_MIMIC_LAUNCHER,
 ]
+
+treasure_seller_banned_items = [
+    ItemNames.EXP_STAR,
+    ItemNames.BEETLE_BOX,
+    ItemNames.BEETLE_BOX_2,
+    *[spell.name for spell in spell_item_data],
+    ItemNames.INFINITE_COINS,
+    ItemNames.FIRST_MIMIC_LAUNCHER,
+    ItemNames.SECOND_MIMIC_LAUNCHER,
+    ItemNames.THIRD_MIMIC_LAUNCHER,
+    ItemNames.RECOVERY_MUSHROOM,
+    ItemNames.SLOTS
+]

@@ -7,7 +7,7 @@ import Utils
 import settings
 import typing
 
-from BaseClasses import MultiWorld, ItemClassification, Tutorial, Item, Region, Entrance, CollectionState
+from BaseClasses import MultiWorld, ItemClassification, Tutorial, Item, Region, Entrance, CollectionState, Location
 from Fill import fill_restrictive
 from Options import OptionError
 from rule_builder.rules import False_, True_, Has, CanReachLocation
@@ -16,21 +16,23 @@ from worlds.AutoWorld import World, WebWorld, LogicMixin
 from .Flags import get_flagstring
 from .Options import SMRPGOptions
 from .Rom import SMRPGProcedurePatch
+from .Client import SMRPGClient
 from .data.ItemNames import ItemNames, item_name_lookup
 from .data.LocationNames import LocationNames, location_name_lookup
 from .data.itempools import get_vanilla_pool
 
 from .data.items import all_item_data, progression_item_names, character_item_data, boss_item_data, \
-    remake_boss_item_data, spell_item_data
+    remake_boss_item_data, spell_item_data, treasure_seller_banned_items
 from .data.logic.Requirement import get_rule_from_requirements, CanDamageWithSpells, CanBeatLocation
 from .data.logic.RequirementItems import DamagingSpells, BossFights, boss_fight_names
 from .data.locations import all_location_data, SMRPGLocation, character_locations, boss_locations, \
     remake_boss_locations, star_piece_locations, remake_star_piece_locations, slots_blacklist, mimic_1_blacklist, \
-    mimic_2_blacklist, mimic_3_blacklist
+    mimic_2_blacklist, mimic_3_blacklist, treasure_seller_locations
 from .data.logic.Requirements import CanAccessMonstroTown
 from .data.logic.SMRPGLocation import BossFightLocation, StarPieceLocation, CharacterRecruitLocation, ChestLocation, \
     InvisibleFlagLocation, SMRPGLocation as SMRPGDataLocation
 from .data.logic.regions import all_regions, MariosPad
+from .data.memory import clear_to_check_locations
 from ..generic.Rules import set_rule, add_item_rule
 
 
@@ -91,7 +93,8 @@ class SMRPGWorld(World):
     item_name_to_id = {item.name.value: item.game_id for item in all_item_data}
     location_name_to_id = {location.name: location.id for location in all_location_data}
 
-    invisible_flag_locations: list[tuple[SMRPGDataLocation, Region]]
+    invisible_flag_locations: list[tuple[Location, SMRPGDataLocation]]
+    new_invisible_flag_locations: list[tuple[SMRPGDataLocation, Region]]
     character_spells: dict[str, list[str]] = {}
     damaging_spells = [member.name.value for member in DamagingSpells.members]
     placed_characters: set = set()
@@ -125,6 +128,7 @@ class SMRPGWorld(World):
         }
         self.filler_items = None
         self.invisible_flag_locations = list()
+        self.new_invisible_flag_locations = list()
 
     def create_item(self, name: str) -> "SMRPGItem":
         if name in progression_item_names:
@@ -143,6 +147,8 @@ class SMRPGWorld(World):
 
         self.origin_region_name = MariosPad.name
 
+        all_locations: set[LocationNames] = set()
+
         # Define connections
         for origin_region_data in all_regions:
             origin_region = self.get_region(origin_region_data.name)
@@ -155,8 +161,9 @@ class SMRPGWorld(World):
                 self.create_entrance(origin_region, connecting_region, rule, connection_name, True)
             for location in origin_region_data.locations:
                 if issubclass(location.__class__, InvisibleFlagLocation):
-                    self.invisible_flag_locations.append((location, origin_region))
+                    self.new_invisible_flag_locations.append((location, origin_region))
                     continue
+                all_locations.add(LocationNames(location.name))
                 if location.check_enabled(self.options):
                     new_location = SMRPGLocation(
                         self.player,
@@ -189,6 +196,8 @@ class SMRPGWorld(World):
                             add_item_rule(new_location, lambda item: item.name != ItemNames.SECOND_MIMIC_LAUNCHER)
                         if location.name in mimic_3_blacklist:
                             add_item_rule(new_location, lambda item: item.name != ItemNames.THIRD_MIMIC_LAUNCHER)
+                        if location.name in treasure_seller_locations:
+                            add_item_rule(new_location, lambda item: item.name not in treasure_seller_banned_items)
                     else:
                         add_item_rule(new_location,
                                       lambda item: item.name not in [
@@ -202,23 +211,26 @@ class SMRPGWorld(World):
                                           ItemNames.EXP_STAR,
                                           *[character.name for character in character_item_data]
                                       ])
-
+        for location in clear_to_check_locations.keys():
+            all_locations.remove(location)
+        for location in sorted(list(all_locations)):
+            print(f"LocationNames.{location.name}: Flag(0x000000, 0),")
         flags = [
             self.get_location(LocationNames.INVISIBLE_FLAG_1),
             self.get_location(LocationNames.INVISIBLE_FLAG_2),
             self.get_location(LocationNames.INVISIBLE_FLAG_3)
         ]
-        self.random.shuffle(self.invisible_flag_locations)
+        self.random.shuffle(self.new_invisible_flag_locations)
         monstro_rule = CanAccessMonstroTown.get_rule()
         for flag_location in flags:
-            new_location, new_region = self.invisible_flag_locations.pop()
+            new_location, new_region = self.new_invisible_flag_locations.pop()
             flag_location.parent_region.locations.remove(flag_location)
             flag_location.parent_region = new_region
             flag_location.parent_region.locations.append(flag_location)
             new_rule = get_rule_from_requirements(new_location.requirements, self.options)
             new_rule &= monstro_rule
             self.set_rule(flag_location, new_rule)
-
+            self.invisible_flag_locations.append((flag_location, new_location))
         if self.debug:
             from Utils import visualize_regions
             visualize_regions(self.get_region(self.origin_region_name), f"smrpgdiagram{self.player}.puml", show_entrance_rules=True)
@@ -239,6 +251,7 @@ class SMRPGWorld(World):
         if self.options.toadstool_placement == self.options.toadstool_placement.option_starting:
             starting_characters.append(ItemNames.TOADSTOOL.value)
         self.get_location(LocationNames.STARTER_CHARACTER_1).place_locked_item(self.create_item(lead_character))
+        all_characters = set(starting_characters)
         starting_characters.remove(lead_character)
         self.placed_characters.add(lead_character)
         self.starting_characters = starting_characters.copy()
@@ -265,8 +278,9 @@ class SMRPGWorld(World):
         if self.options.toadstool_placement == self.options.toadstool_placement.option_available:
             available_characters.add(ItemNames.TOADSTOOL)
         available_characters.remove(lead_character)
+        all_characters |= set(available_characters)
         available_characters = sorted(list(available_characters))
-        self.available_characters = available_characters.copy()
+        self.available_characters = sorted(list(all_characters))
         remaining_slots = [
             self.get_location(LocationNames.MUSHROOM_WAY_CHARACTER_RECRUIT),
             self.get_location(LocationNames.FOREST_MAZE_CHARACTER_RECRUIT),
@@ -424,11 +438,19 @@ class SMRPGWorld(World):
         for location in locations:
             item = location.item
             player = item.player
-            location_dict[location.name] = {
-                "ItemName": item.name,
-                "ItemPrize": item_name_lookup[ItemNames(item.name)],
-                "LocationPrize": location_name_lookup[LocationNames(location.name)]
-            }
+            if "Invisible Flag" in location.name:
+                flag_num = int(location.name[-1]) - 1
+                location_dict[location.name] = {
+                    "ItemName": item.name,
+                    "ItemPrize": item_name_lookup[ItemNames(item.name)],
+                    "LocationPrize": location_name_lookup[LocationNames(self.invisible_flag_locations[flag_num][1].name)]
+                }
+            else:
+                location_dict[location.name] = {
+                    "ItemName": item.name,
+                    "ItemPrize": item_name_lookup[ItemNames(item.name)],
+                    "LocationPrize": location_name_lookup[LocationNames(location.name)]
+                }
         return location_dict
 
     def generate_output(self, output_directory: str) -> None:
@@ -440,7 +462,7 @@ class SMRPGWorld(World):
         self.rom_name_available_event.set()
 
         patch_dict: dict[str, Any] = dict()
-        patch_dict["Seed"] = self.multiworld.seed + self.player
+        patch_dict["Seed"] = (self.multiworld.seed % 0xFFFFFF) + self.player
         patch_dict["LocationDict"] = self.create_location_dict()
         patch_dict["Flagstring"] = get_flagstring(self.options, self)
         patch_dict["RomName"] = self.rom_name_text

@@ -568,6 +568,6 @@ item_name_lookup = {
     ItemNames.SOPRANO_CARD: "ProgressiveCardPrize",
     ItemNames.PROGRESSIVE_CARD: "ProgressiveCardPrize",
     ItemNames.BEETLEMANIA: "BeetlemaniaPrize",
-    ItemNames.SHINY_STONE: "ShinyStonePrize",
+    ItemNames.SHINY_STONE: "ProgressiveFireworksPrize",
     ItemNames.INFINITE_COINS: "InfiniteCoinsPrize"
 }

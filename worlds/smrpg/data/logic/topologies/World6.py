@@ -22,7 +22,7 @@ NimbusLand.connections = [
 
 NimbusLand.locations = [
     InvisibleFlagLocation(LocationNames.NIMBUS_GOLD_GOOMBA_FLAG),
-    SMRPGLocation(LocationNames.NIMBUS_INN_LOBBY_FLAG),
+    InvisibleFlagLocation(LocationNames.NIMBUS_INN_LOBBY_FLAG),
     SMRPGLocation(LocationNames.NIMBUS_LAND_DREAM_CUSHION_1ST_ITEM),
     SMRPGLocation(LocationNames.NIMBUS_LAND_DREAM_CUSHION_2ND_ITEM),
     SMRPGLocation(LocationNames.NIMBUS_LAND_GARRO_CHECK),
@@ -95,6 +95,7 @@ BarrelVolcano.locations = [
     BossFightLocation(LocationNames.BARREL_VOLCANO_FIRST_BOSS_FIGHT),
     StarPieceLocation(LocationNames.BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE),
     SMRPGLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_LEFT_FREESTANDING_FROG_COIN),
+    SMRPGLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_RIGHT_FREESTANDING_FROG_COIN),
     ChestLocation(LocationNames.BARREL_VOLCANO_HINOPIO_SHOP_CHEST),
     InvisibleFlagLocation(LocationNames.BARREL_VOLCANO_INN_SIGN_FLAG),
     SMRPGLocation(LocationNames.BARREL_VOLCANO_LAVA_POOL_FREESTANDING_FROG_COIN),
@@ -102,6 +103,7 @@ BarrelVolcano.locations = [
     ChestLocation(LocationNames.BARREL_VOLCANO_SAVE_ROOM_LOWER_CHEST),
     ChestLocation(LocationNames.BARREL_VOLCANO_SAVE_ROOM_UPPER_CHEST),
     SMRPGLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_LEFT_CHEST),
+    SMRPGLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_RIGHT_CHEST),
     BossFightLocation(LocationNames.BARREL_VOLCANO_SECOND_BOSS_FIGHT),
     StarPieceLocation(LocationNames.BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE),
     ChestLocation(LocationNames.BARREL_VOLCANO_SECRET_ROOM_LEFT_CHEST),
