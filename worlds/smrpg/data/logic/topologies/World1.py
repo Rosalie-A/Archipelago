@@ -1,7 +1,8 @@
 from ..Connection import Connection
 from ..Requirements import *
 from ..SMRPGLocation import SMRPGLocation, LocationNames, InvisibleFlagLocation, UnusedLocation, StarPieceLocation, \
-    BossFightLocation, CharacterRecruitLocation, RemakeLocation, EXPStarLocation, ChestLocation
+    BossFightLocation, CharacterRecruitLocation, RemakeLocation, EXPStarLocation, ChestLocation, \
+    RemakeFreestandingLocation, StartingLocation
 
 from ..regions.World1 import *
 from ..regions.World2 import KeroSewersEntrance
@@ -13,10 +14,10 @@ MariosPad.connections = [
 ]
 
 MariosPad.locations = [
-    SMRPGLocation(LocationNames.STARTER_ITEM_1),
-    SMRPGLocation(LocationNames.STARTER_ITEM_2),
-    SMRPGLocation(LocationNames.STARTER_ITEM_3),
-    SMRPGLocation(LocationNames.STARTER_ITEM_4),
+    StartingLocation(LocationNames.STARTER_ITEM_1),
+    StartingLocation(LocationNames.STARTER_ITEM_2),
+    StartingLocation(LocationNames.STARTER_ITEM_3),
+    StartingLocation(LocationNames.STARTER_ITEM_4),
     CharacterRecruitLocation(LocationNames.STARTER_CHARACTER_1),
     CharacterRecruitLocation(LocationNames.STARTER_CHARACTER_2),
     CharacterRecruitLocation(LocationNames.STARTER_CHARACTER_3),
@@ -55,8 +56,8 @@ MushroomWay.locations = [
     SMRPGLocation(LocationNames.MUSHROOM_WAY_FIRST_TOAD_REWARD),
     ChestLocation(LocationNames.MUSHROOM_WAY_SECOND_CHEST),
     ChestLocation(LocationNames.MUSHROOM_WAY_FLOWER_JUMP_LEFT_CHEST),
-    RemakeLocation(LocationNames.MUSHROOM_WAY_LEFT_FREESTANDING_ITEM),
-    RemakeLocation(LocationNames.MUSHROOM_WAY_RIGHT_FREESTANDING_ITEM),
+    RemakeFreestandingLocation(LocationNames.MUSHROOM_WAY_LEFT_FREESTANDING_ITEM),
+    RemakeFreestandingLocation(LocationNames.MUSHROOM_WAY_RIGHT_FREESTANDING_ITEM),
     ChestLocation(LocationNames.MUSHROOM_WAY_SECOND_ROOM_RIGHT_CHEST),
     SMRPGLocation(LocationNames.MUSHROOM_WAY_SECOND_TOAD_REWARD),
     InvisibleFlagLocation(LocationNames.MUSHROOM_WAY_TREE_FLAG)

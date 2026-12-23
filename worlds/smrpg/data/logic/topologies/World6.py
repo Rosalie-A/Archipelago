@@ -1,7 +1,7 @@
 from ..Connection import Connection
 from ..Requirements import *
 from ..SMRPGLocation import SMRPGLocation, LocationNames, InvisibleFlagLocation, StarPieceLocation, BossFightLocation, \
-    EXPStarLocation, ChestLocation
+    EXPStarLocation, ChestLocation, FreestandingLocation
 from ..regions.World4 import SeasideTown
 from ..regions.World5 import BeanValley
 
@@ -94,16 +94,16 @@ BarrelVolcano.connections = [
 BarrelVolcano.locations = [
     BossFightLocation(LocationNames.BARREL_VOLCANO_FIRST_BOSS_FIGHT),
     StarPieceLocation(LocationNames.BARREL_VOLCANO_FIRST_BOSS_STAR_PIECE),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_LEFT_FREESTANDING_FROG_COIN),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_RIGHT_FREESTANDING_FROG_COIN),
+    FreestandingLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_LEFT_FREESTANDING_FROG_COIN),
+    FreestandingLocation(LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_RIGHT_FREESTANDING_FROG_COIN),
     ChestLocation(LocationNames.BARREL_VOLCANO_HINOPIO_SHOP_CHEST),
     InvisibleFlagLocation(LocationNames.BARREL_VOLCANO_INN_SIGN_FLAG),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_LAVA_POOL_FREESTANDING_FROG_COIN),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_REVERSE_LAVA_RECOIL_FROG_COIN),
+    FreestandingLocation(LocationNames.BARREL_VOLCANO_LAVA_POOL_FREESTANDING_FROG_COIN),
+    FreestandingLocation(LocationNames.BARREL_VOLCANO_REVERSE_LAVA_RECOIL_FROG_COIN),
     ChestLocation(LocationNames.BARREL_VOLCANO_SAVE_ROOM_LOWER_CHEST),
     ChestLocation(LocationNames.BARREL_VOLCANO_SAVE_ROOM_UPPER_CHEST),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_LEFT_CHEST),
-    SMRPGLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_RIGHT_CHEST),
+    ChestLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_LEFT_CHEST),
+    ChestLocation(LocationNames.BARREL_VOLCANO_SECOND_ARROW_SIGN_ROOM_RIGHT_CHEST),
     BossFightLocation(LocationNames.BARREL_VOLCANO_SECOND_BOSS_FIGHT),
     StarPieceLocation(LocationNames.BARREL_VOLCANO_SECOND_BOSS_STAR_PIECE),
     ChestLocation(LocationNames.BARREL_VOLCANO_SECRET_ROOM_LEFT_CHEST),

@@ -1,7 +1,7 @@
 import json
 import os
 import threading
-from typing import Any
+from typing import Any, Mapping, TextIO
 
 import Utils
 import settings
@@ -22,15 +22,15 @@ from .data.LocationNames import LocationNames, location_name_lookup
 from .data.itempools import get_vanilla_pool
 
 from .data.items import all_item_data, progression_item_names, character_item_data, boss_item_data, \
-    remake_boss_item_data, spell_item_data, treasure_seller_banned_items
+    remake_boss_item_data, spell_item_data, treasure_seller_banned_items, coins_items, frog_coins_items
 from .data.logic.Requirement import get_rule_from_requirements, CanDamageWithSpells, CanBeatLocation
 from .data.logic.RequirementItems import DamagingSpells, BossFights, boss_fight_names
 from .data.locations import all_location_data, SMRPGLocation, character_locations, boss_locations, \
     remake_boss_locations, star_piece_locations, remake_star_piece_locations, slots_blacklist, mimic_1_blacklist, \
-    mimic_2_blacklist, mimic_3_blacklist, treasure_seller_locations
+    mimic_2_blacklist, mimic_3_blacklist, treasure_seller_locations, exp_star_blacklist, infinite_coins_blacklist
 from .data.logic.Requirements import CanAccessMonstroTown
 from .data.logic.SMRPGLocation import BossFightLocation, StarPieceLocation, CharacterRecruitLocation, ChestLocation, \
-    InvisibleFlagLocation, SMRPGLocation as SMRPGDataLocation
+    InvisibleFlagLocation, SMRPGLocation as SMRPGDataLocation, FreestandingLocation, StartingLocation
 from .data.logic.regions import all_regions, MariosPad
 from .data.memory import clear_to_check_locations
 from ..generic.Rules import set_rule, add_item_rule
@@ -140,6 +140,15 @@ class SMRPGWorld(World):
     def create_event(self, name: str) -> "SMRPGItem":
         return SMRPGItem(name, ItemClassification.progression, None, self.player)
 
+    def generate_early(self) -> None:
+        local_items = {
+            ItemNames.SLOTS.value, ItemNames.EXP_STAR.value, ItemNames.INFINITE_COINS.value,
+            ItemNames.FIRST_MIMIC_LAUNCHER.value, ItemNames.SECOND_MIMIC_LAUNCHER.value,
+            ItemNames.THIRD_MIMIC_LAUNCHER.value
+        }
+        self.options.local_items.value |= local_items
+        self.options.non_local_items.value -= local_items
+
     def create_regions(self):
         for region_data in all_regions:
             region = Region(region_data.name, self.player, self.multiworld)
@@ -173,12 +182,33 @@ class SMRPGWorld(World):
                     origin_region.locations.append(new_location)
                     rule2 = get_rule_from_requirements(location.requirements, self.options)
                     self.set_rule(new_location, rule2)
+                    if location.name in treasure_seller_locations:
+                        add_item_rule(new_location, lambda item: item.name not in treasure_seller_banned_items)
+                    if issubclass(location.__class__, StartingLocation):
+                        add_item_rule(new_location, lambda item: item.name not in [ItemNames.RECOVERY_MUSHROOM, ItemNames.INFINITE_COINS])
                     if issubclass(location.__class__, BossFightLocation):
                         add_item_rule(new_location, lambda item: item.name in boss_fight_names)
                     elif issubclass(location.__class__, StarPieceLocation):
                         add_item_rule(new_location, lambda item: item.name in [ItemNames.STAR_PIECE, ItemNames.NO_STAR])
                     elif issubclass(location.__class__, CharacterRecruitLocation):
                         add_item_rule(new_location, lambda item: item.name in [*[character.name for character in character_item_data], ItemNames.NO_CHARACTER])
+                    elif issubclass(location.__class__, FreestandingLocation):
+                        add_item_rule(new_location,
+                                      lambda item: item.name not in [
+                                          *boss_fight_names,
+                                          ItemNames.STAR_PIECE,
+                                          ItemNames.NO_CHARACTER,
+                                          ItemNames.NO_STAR,
+                                          ItemNames.FIRST_MIMIC_LAUNCHER,
+                                          ItemNames.SECOND_MIMIC_LAUNCHER,
+                                          ItemNames.THIRD_MIMIC_LAUNCHER,
+                                          ItemNames.SLOTS,
+                                          ItemNames.EXP_STAR,
+                                          ItemNames.INFINITE_COINS,
+                                          *[character.name for character in character_item_data],
+                                          *[coin for coin in coins_items.keys()],
+                                          *[coin for coin in frog_coins_items.keys()]
+                                      ])
                     elif issubclass(location.__class__, ChestLocation):
                         add_item_rule(new_location,
                                       lambda item: item.name not in [
@@ -196,8 +226,10 @@ class SMRPGWorld(World):
                             add_item_rule(new_location, lambda item: item.name != ItemNames.SECOND_MIMIC_LAUNCHER)
                         if location.name in mimic_3_blacklist:
                             add_item_rule(new_location, lambda item: item.name != ItemNames.THIRD_MIMIC_LAUNCHER)
-                        if location.name in treasure_seller_locations:
-                            add_item_rule(new_location, lambda item: item.name not in treasure_seller_banned_items)
+                        if location.name in exp_star_blacklist:
+                            add_item_rule(new_location, lambda item: item.name != ItemNames.EXP_STAR)
+                        if location.name in infinite_coins_blacklist:
+                            add_item_rule(new_location, lambda item: item.name != ItemNames.INFINITE_COINS)
                     else:
                         add_item_rule(new_location,
                                       lambda item: item.name not in [
@@ -208,13 +240,11 @@ class SMRPGWorld(World):
                                           ItemNames.FIRST_MIMIC_LAUNCHER,
                                           ItemNames.SECOND_MIMIC_LAUNCHER,
                                           ItemNames.THIRD_MIMIC_LAUNCHER,
+                                          ItemNames.SLOTS,
                                           ItemNames.EXP_STAR,
+                                          ItemNames.INFINITE_COINS,
                                           *[character.name for character in character_item_data]
                                       ])
-        for location in clear_to_check_locations.keys():
-            all_locations.remove(location)
-        for location in sorted(list(all_locations)):
-            print(f"LocationNames.{location.name}: Flag(0x000000, 0),")
         flags = [
             self.get_location(LocationNames.INVISIBLE_FLAG_1),
             self.get_location(LocationNames.INVISIBLE_FLAG_2),
@@ -370,16 +400,6 @@ class SMRPGWorld(World):
         self.place_characters()
         self.place_spells()
 
-    def get_pre_fill_items2(self) -> list["Item"]:
-        prefill_list = [self.create_item(boss.name) for boss in boss_item_data]
-        if self.options.enable_remake_content:
-            prefill_list.extend([self.create_item(boss.name) for boss in remake_boss_item_data])
-        prefill_list.extend([self.create_item(character.name) for character in character_item_data])
-        prefill_list.extend([self.create_item(spell.name) for spell in spell_item_data])
-        for i in range(self.options.total_star_pieces.value):
-            prefill_list.append(self.create_item("Star Piece"))
-        return prefill_list
-
     def create_items(self):
         itempool = []
         vanilla_pool = get_vanilla_pool(self.options)
@@ -432,6 +452,15 @@ class SMRPGWorld(World):
     def generate_basic(self):
         pass
 
+    @staticmethod
+    def build_remote_text(item: Item, player_name: str):
+        item_name = item.name[:20]
+        player_name = player_name
+        if item.classification & ItemClassification.progression:
+            return f"[center]Found {player_name}'s {item_name}!"
+        else:
+            return f"[center]Found {player_name}'s {item_name}."
+
     def create_location_dict(self):
         locations = self.get_locations()
         location_dict = dict()
@@ -442,13 +471,15 @@ class SMRPGWorld(World):
                 flag_num = int(location.name[-1]) - 1
                 location_dict[location.name] = {
                     "ItemName": item.name,
-                    "ItemPrize": item_name_lookup[ItemNames(item.name)],
+                    "ItemPrize": item_name_lookup[ItemNames(item.name)] if player == self.player else "ArchipelagoPrize",
+                    "Text": self.build_remote_text(item, self.multiworld.get_player_name(player)),
                     "LocationPrize": location_name_lookup[LocationNames(self.invisible_flag_locations[flag_num][1].name)]
                 }
             else:
                 location_dict[location.name] = {
                     "ItemName": item.name,
-                    "ItemPrize": item_name_lookup[ItemNames(item.name)],
+                    "ItemPrize": item_name_lookup[ItemNames(item.name)] if player == self.player else "ArchipelagoPrize",
+                    "Text": self.build_remote_text(item, self.multiworld.get_player_name(player)),
                     "LocationPrize": location_name_lookup[LocationNames(location.name)]
                 }
         return location_dict
@@ -482,10 +513,60 @@ class SMRPGWorld(World):
             new_name = base64.b64encode(bytes(self.rom_name)).decode()
             multidata["connect_names"][new_name] = multidata["connect_names"][self.multiworld.player_name[self.player]]
 
+    def fill_slot_data(self) -> Mapping[str, Any]:
+        locations = self.get_locations()
+        mimic_1_location = None
+        mimic_1_boss = None
+        mimic_2_location = None
+        mimic_2_boss = None
+        mimic_3_location = None
+        mimic_3_boss = None
+        for location in locations:
+            if location.item.name == ItemNames.FIRST_MIMIC_LAUNCHER.value:
+                mimic_1_location = location
+                mimic_1_boss = self.get_location(LocationNames.MIMIC_CHEST_1_BOSS_FIGHT).item.code
+            if location.item.name == ItemNames.SECOND_MIMIC_LAUNCHER.value:
+                mimic_2_location = location
+                mimic_2_boss = self.get_location(LocationNames.MIMIC_CHEST_2_BOSS_FIGHT).item.code
+            if location.item.name == ItemNames.THIRD_MIMIC_LAUNCHER.value:
+                mimic_3_location = location
+                mimic_3_boss = self.get_location(LocationNames.MIMIC_CHEST_3_BOSS_FIGHT).item.code
+        spell_lookup = dict()
+        for character, spell_list in self.character_spells.items():
+            for spell in spell_list:
+                spell_lookup[spell] = character
+        slot_data = {
+            "UncapFP": self.options.uncap_max_fp.value,
+            "SuiteStays1": self.options.suite_prize_1_threshold.value,
+            "SuiteStays2": self.options.suite_prize_2_threshold.value,
+            "SuiteStays3": self.options.suite_prize_3_threshold.value,
+            "SuiteStays4": self.options.suite_prize_4_threshold.value,
+            "SuiteStays5": self.options.suite_prize_5_threshold.value,
+            "SuiteStays6": self.options.suite_prize_6_threshold.value,
+            "SuperJump1": self.options.super_jump_prize_1_threshold.value,
+            "SuperJump2": self.options.super_jump_prize_2_threshold.value,
+            "KnifeGuy1": self.options.knife_guy_threshold.value,
+            "KnifeGuy2": self.options.knife_guy_fixed_prize_threshold.value,
+            "Mimic1Location": mimic_1_location.address,
+            "Mimic1Boss": mimic_1_boss,
+            "Mimic2Location": mimic_2_location.address,
+            "Mimic2Boss": mimic_2_boss,
+            "Mimic3Location": mimic_3_location.address,
+            "Mimic3Boss": mimic_3_boss,
+            "Spells": spell_lookup
+        }
+        return slot_data
+
     def get_filler_item_name(self) -> str:
         if self.filler_items is None:
             self.filler_items = ["Mushroom"]
         return self.random.choice(self.filler_items)
+
+    def write_spoiler(self, spoiler_handle: TextIO) -> None:
+        spoiler_handle.write("\n")
+        for location in self.invisible_flag_locations:
+            spoiler_handle.write(f"{location[0]}: {location[1].name}\n")
+        spoiler_handle.write("\n")
 
 
 class SMRPGItem(Item):

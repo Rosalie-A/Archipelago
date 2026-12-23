@@ -2,7 +2,7 @@ from ..Connection import Connection
 from ..Requirements import *
 from ..SMRPGLocation import SMRPGLocation, LocationNames, InvisibleFlagLocation, UnusedLocation, StarPieceLocation, \
     BossFightLocation, CharacterRecruitLocation, RemakeBossFightLocation, RemakeStarPieceLocation, RemakeLocation, \
-    EXPStarLocation, ChestLocation
+    EXPStarLocation, ChestLocation, FreestandingLocation
 from ..regions.World2 import PipeVaultEntrance
 
 from ..regions.World3 import *
@@ -53,7 +53,7 @@ MolevilleMinesInner.locations = [
     CharacterRecruitLocation(LocationNames.MOLEVILLE_MINES_CHARACTER_RECRUIT),
     BossFightLocation(LocationNames.MOLEVILLE_MINES_SECOND_BOSS_FIGHT),
     StarPieceLocation(LocationNames.MOLEVILLE_MINES_SECOND_BOSS_STAR_PIECE),
-    SMRPGLocation(LocationNames.MOLEVILLE_MINES_SHY_GUY_CART),
+    FreestandingLocation(LocationNames.MOLEVILLE_MINES_SHY_GUY_CART),
     EXPStarLocation(LocationNames.MOLEVILLE_MINES_TWO_LEVEL_TRAINTRACK_ROOM_CHEST),
     SMRPGLocation(LocationNames.MOLEVILLE_MINES_NEAR_FINAL_TRAIN_TRACKS_CHEST),
     RemakeBossFightLocation(LocationNames.MOLEVILLE_MINES_POSTGAME_BOSS_FIGHT, [PostgameMolevilleAccess]),
@@ -69,7 +69,7 @@ BoosterPass.connections = [
 
 BoosterPass.locations = [
     InvisibleFlagLocation(LocationNames.BOOSTER_PASS_CORNER_BUSH_FLAG),
-    SMRPGLocation(LocationNames.BOOSTER_PASS_FREESTANDING_FLOWER),
+    FreestandingLocation(LocationNames.BOOSTER_PASS_FREESTANDING_FLOWER),
     SMRPGLocation(LocationNames.BOOSTER_PASS_MAIN_AREA_BUSH_CHECK),
     SMRPGLocation(LocationNames.BOOSTER_PASS_MAIN_AREA_LEFT_CHEST),
     SMRPGLocation(LocationNames.BOOSTER_PASS_MAIN_AREA_RIGHT_CHEST),
@@ -97,7 +97,7 @@ BoosterTower.locations = [
     StarPieceLocation(LocationNames.BOOSTER_TOWER_BALCONY_BOSS_STAR_PIECE, [CanAccessCurtain]),
     InvisibleFlagLocation(LocationNames.BOOSTER_TOWER_BEETLE_CAGE_FLAG),
     InvisibleFlagLocation(LocationNames.BOOSTER_TOWER_BROKEN_FRAME_FLAG),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_ITEM),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_ITEM),
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_1),
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_2),
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_3),
@@ -107,12 +107,12 @@ BoosterTower.locations = [
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_7),
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_8),
     UnusedLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_COIN_9),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_1),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_2),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_3),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_4),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_1),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_2),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_3),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_4),
     InvisibleFlagLocation(LocationNames.BOOSTER_TOWER_CURTAIN_FLAG),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_CURTAIN_PRIZE, [CanAccessCurtain]),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_CURTAIN_PRIZE, [CanAccessCurtain]),
     BossFightLocation(LocationNames.BOOSTER_TOWER_CURTAIN_ROOM_BOSS_FIGHT, [CanAccessCurtain]),
     StarPieceLocation(LocationNames.BOOSTER_TOWER_CURTAIN_ROOM_BOSS_STAR_PIECE, [CanAccessCurtain]),
     InvisibleFlagLocation(LocationNames.BOOSTER_TOWER_DESK_FLAG),
@@ -125,7 +125,7 @@ BoosterTower.locations = [
     InvisibleFlagLocation(LocationNames.BOOSTER_TOWER_MASHER_ROOM_FLAG),
     ChestLocation(LocationNames.BOOSTER_TOWER_PARACHUTE_ROOM_CHEST),
     SMRPGLocation(LocationNames.BOOSTER_TOWER_PARACHUTE_ROOM_STAIR_CREVICE),
-    SMRPGLocation(LocationNames.BOOSTER_TOWER_PORTRAIT_PRIZE),
+    FreestandingLocation(LocationNames.BOOSTER_TOWER_PORTRAIT_PRIZE),
     RemakeBossFightLocation(LocationNames.BOOSTER_TOWER_POSTGAME_BOSS_FIGHT, [PostgameCurtainAccess]),
     RemakeStarPieceLocation(LocationNames.BOOSTER_TOWER_POSTGAME_BOSS_STAR_PIECE, [PostgameCurtainAccess]),
     RemakeLocation(LocationNames.BOOSTER_TOWER_POSTGAME_PRIZE, [PostgameCurtainAccess]),
@@ -200,7 +200,7 @@ MarrymoreChapel.locations = [
     RemakeStarPieceLocation(LocationNames.MARRYMORE_POSTGAME_BOSS_STAR_PIECE, [PostgameMarrymoreAccess]),
     RemakeLocation(LocationNames.MARRYMORE_POSTGAME_PRIZE, [PostgameMarrymoreAccess]),
     InvisibleFlagLocation(LocationNames.MARRYMORE_ORGAN_FLAG),
-    SMRPGLocation(LocationNames.MARRYMORE_ALTAR_CHAPEL_ITEM),
+    FreestandingLocation(LocationNames.MARRYMORE_ALTAR_CHAPEL_ITEM),
     InvisibleFlagLocation(LocationNames.MARRYMORE_ALTAR_FLAG),
     BossFightLocation(LocationNames.MARRYMORE_BOSS_FIGHT, [CanAccessMarrymoreBoss]),
     StarPieceLocation(LocationNames.MARRYMORE_BOSS_STAR_PIECE, [CanAccessMarrymoreBoss]),

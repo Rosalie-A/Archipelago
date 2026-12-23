@@ -737,9 +737,13 @@ class CanAccessSealedDoorBoss(Requirement):
         NotEarlyGame.get_rule()
     )
 
+
+class CanClearSealedDoor(LocationClearRequirement):
+    items_needed = [SealedDoor]
+
 class PostgameSealedDoorBoss(Requirement):
     rule = And(
-        CanAccessSealedDoorBoss.get_rule(),
+        CanClearSealedDoor.get_rule(),
         HasAll(ItemNames.STAY_VOUCHER, ItemNames.EXTRA_SHINY_STONE),
     )
 

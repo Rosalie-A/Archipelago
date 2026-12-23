@@ -6,7 +6,8 @@ from BaseClasses import CollectionState, MultiWorld
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Rule, HasAll, True_, False_, HasAny, HasAllCounts, Has, HasGroupUnique, Or, Filtered
 from .RequirementItem import RequirementItemMetaclass
-from ... import LocationNames, ItemNames
+from ...data.LocationNames import LocationNames
+from ...data.ItemNames import ItemNames
 
 if TYPE_CHECKING:
     from ...Options import SMRPGOptions
@@ -130,7 +131,9 @@ location_name_lookup: dict[ItemNames, LocationNames] = {
     ItemNames.NIMBUS_LAND: LocationNames.NIMBUS_LAND_FINAL_BOSS_FIGHT,
     ItemNames.BARREL_VOLCANO: LocationNames.BARREL_VOLCANO_SECOND_BOSS_FIGHT,
     ItemNames.BOWSERS_KEEP: LocationNames.BOWSERS_KEEP_THIRD_BOSS_FIGHT,
-    ItemNames.FACTORY: LocationNames.FACTORY_FINAL_BOSS_FIGHT
+    ItemNames.FACTORY: LocationNames.FACTORY_FINAL_BOSS_FIGHT,
+    ItemNames.MARRYMORE: LocationNames.MARRYMORE_BOSS_FIGHT,
+    ItemNames.DOJO: LocationNames.MONSTRO_TOWN_DOJO_FOURTH_FIGHT
 }
 
 @dataclasses.dataclass()

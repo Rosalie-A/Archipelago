@@ -1,7 +1,7 @@
 from ..Connection import Connection
 from ..Requirements import *
 from ..SMRPGLocation import SMRPGLocation, LocationNames, InvisibleFlagLocation, UnusedLocation, StarPieceLocation, \
-    BossFightLocation, CharacterRecruitLocation, EXPStarLocation, ChestLocation
+    BossFightLocation, CharacterRecruitLocation, EXPStarLocation, ChestLocation, FreestandingLocation
 from ..regions import MushroomKingdom
 
 from ..regions.World2 import *
@@ -159,7 +159,7 @@ PipeVault.locations = [
     UnusedLocation(LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_COIN_3),
     UnusedLocation(LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_COIN_4),
     UnusedLocation(LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_COIN_5),
-    SMRPGLocation(LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_FROG_COIN),
+    FreestandingLocation(LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_FROG_COIN),
 ]
 
 YosterIsle.connections = [

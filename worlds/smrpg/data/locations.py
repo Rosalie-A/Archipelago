@@ -152,6 +152,7 @@ treasure_seller_locations: list[LocationNames] = [
     LocationNames.MOLEVILLE_THIRD_TREASURE_SHOP_ITEM,
 ]
 
+
 slots_blacklist = [
     LocationNames.BANDITS_WAY_STAR_CHEST,
     LocationNames.BANDITS_WAY_FLOWER_CHEST,
@@ -233,6 +234,7 @@ slots_blacklist = [
     LocationNames.SUNKEN_SHIP_SHOP_AREA_CHEST
 ]
 
+
 mimic_1_blacklist = [
     LocationNames.BOWSERS_KEEP_CANNONBALL_ROOM_EXIT_CHEST,
     LocationNames.BOWSERS_KEEP_CANNONBALL_ROOM_LOWER_LEFT_CHEST,
@@ -264,6 +266,7 @@ mimic_1_blacklist = [
     LocationNames.MIMIC_CHEST_2_RELOAD_REWARD,
     LocationNames.LANDS_END_1ST_PURCHASE_CHEST
 ]
+
 
 mimic_2_blacklist = [
     *mimic_1_blacklist,
@@ -592,3 +595,12 @@ exp_star_blacklist = [
     LocationNames.SUNKEN_SHIP_SHOP_AREA_CHEST,
     LocationNames.YOSTER_ISLE_ENTRANCE_CHEST
 ]
+
+
+treasure_seller_locations: list[str] = [name.value for name in treasure_seller_locations]
+slots_blacklist: list[str] = [name.value for name in slots_blacklist]
+mimic_1_blacklist: list[str] = [name.value for name in mimic_1_blacklist]
+mimic_2_blacklist: list[str] = [name.value for name in mimic_2_blacklist]
+mimic_3_blacklist: list[str] = [name.value for name in mimic_3_blacklist]
+infinite_coins_blacklist: list[str] = [name.value for name in infinite_coins_blacklist]
+exp_star_blacklist: list[str] = [name.value for name in exp_star_blacklist]

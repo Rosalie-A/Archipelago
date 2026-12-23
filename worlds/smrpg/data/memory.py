@@ -11,8 +11,56 @@ class Flag:
         self.bit_value = 1 << bit
 
 rom_name_location = 0x007FC0
-game_has_started = Flag(0xE03065, 1) # Mario's Pad map bit. We'll see how it works.
+game_has_started = Flag(0xE0306D, 1) # Mario's Pad map bit. We'll see how it works.
+game_mode = 0xF5000B
 
+items_received_address = 0xF6FFF4
+items_received_length = 2
+current_music_address = 0xF51D04
+
+flags_base_address = 0xE02000
+flags_length = 0x2000
+
+item_inventory_address = 0xF6F882
+item_inventory_length = 29 # Waste Basket is always slot 30
+gear_inventory_address = 0xF6F864
+gear_inventory_length = 30
+key_inventory_address = 0xF6F8F0
+key_inventory_length = 30 # should never hit this tbh
+coins_address = 0xF6F8AF
+coins_length = 2
+current_fp_address = 0xF6F8B1
+max_fp_address = 0xF6F8B2
+frog_coins_address = 0xF6F8B3
+frog_coins_length = 2
+
+spells_length = 4
+mario_spells_address = 0xF6F810
+mallow_spells_address = 0xF6F814
+geno_spells_address = 0xF6F818
+bowser_spells_address = 0xF6F81C
+toadstool_spells_address = 0xF6F820
+spell_address_lookup = {
+    "Mario": mario_spells_address,
+    "Mallow": mallow_spells_address,
+    "Geno": geno_spells_address,
+    "Bowser": bowser_spells_address,
+    "Toadstool": toadstool_spells_address
+}
+
+stats_length = 0x14
+mario_stats_address = 0xF6F800
+mallow_stats_address = 0xF6F814
+geno_stats_address = 0xF6F828
+bowser_stats_address = 0xF683C
+toadstool_stats_address = 0xF6850
+character_stats_list = [
+    mario_stats_address, mallow_stats_address, geno_stats_address,
+    bowser_stats_address, toadstool_stats_address
+]
+current_hp_offset = 0x01
+max_hp_offset = 0x03
+hp_length = 2
 
 # These locations are marked as checked when their bit is cleared.
 clear_to_check_locations: dict[LocationNames, Flag] = {
@@ -21,14 +69,10 @@ clear_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.ROSE_WAY_FREESTANDING_FLOWER: Flag(0xE02D57, 3),
     LocationNames.ROSE_WAY_FREESTANDING_MUSHROOM: Flag(0xE02D57, 4),
     LocationNames.PIPE_VAULT_SLIDE_ROOM_FREESTANDING_FROG_COIN: Flag(0xE02D7F, 3),
-    LocationNames.MOLEVILLE_MINES_TRAMPOLINE_BANDIT: Flag(0xE02DF1, 1),
-    LocationNames.MOLEVILLE_MINES_LEFT_BANDIT: Flag(0xE02DF2, 7),
-    LocationNames.MOLEVILLE_MINES_RIGHT_BANDIT: Flag(0xE02DF5, 7),
-    LocationNames.MOLEVILLE_MINES_SHY_GUY_CART: Flag(0xE02DF7, 7),
     LocationNames.BOOSTER_PASS_FREESTANDING_FLOWER: Flag(0xE02D6E, 6),
     LocationNames.BOOSTER_TOWER_RAILWAY_ROOM: Flag(0xE02DB8, 2),
-    LocationNames.BOOSTER_TOWER_PORTRAIT_PRIZE: Flag(0xE02DB9, 2),
     LocationNames.BOOSTER_TOWER_ELDER_KEY_ROOM: Flag(0xE02DBE, 6),
+    LocationNames.BOOSTER_TOWER_PORTRAIT_PRIZE: Flag(0xE02DB9, 2),
     LocationNames.BOOSTER_TOWER_PARACHUTE_ROOM_STAIR_CREVICE: Flag(0xE02D34, 6),
     LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_ITEM: Flag(0xE02D39, 2),
     LocationNames.BOOSTER_TOWER_CHECKERBOARD_ROOM_FREESTANDING_FROG_COIN_1: Flag(0xE02D38, 5),
@@ -68,6 +112,8 @@ clear_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.BARREL_VOLCANO_REVERSE_LAVA_RECOIL_FROG_COIN: Flag(0xE02E33, 5),
     LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_LEFT_FREESTANDING_FROG_COIN: Flag(0xE02E21, 7),
     LocationNames.BARREL_VOLCANO_FIRST_DONUT_LIFT_ROOM_RIGHT_FREESTANDING_FROG_COIN: Flag(0xE02E22, 0),
+    LocationNames.INNER_FACTORY_THIRD_BOSS_FIGHT: Flag(0xE02E7E, 5),
+    LocationNames.INNER_FACTORY_THIRD_BOSS_STAR_PIECE: Flag(0xE02E7E, 5),
 
     LocationNames.MUSHROOM_WAY_FIRST_CHEST: Flag(0xE03D89, 0),
     LocationNames.MUSHROOM_WAY_SECOND_CHEST: Flag(0xE03D89, 1),
@@ -260,7 +306,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.BARREL_VOLCANO_FIRST_BOSS_FIGHT: Flag(0xE0307E, 0),
     LocationNames.BARREL_VOLCANO_SECOND_BOSS_FIGHT: Flag(0xE0307D, 7),
     LocationNames.BEAN_VALLEY_BOSS_FIGHT: Flag(0xE0308C, 3),
-    LocationNames.BEAN_VALLEY_BOSS_REWARD: Flag(0xE0308C, 3),
+    LocationNames.BEAN_VALLEY_BOSS_REWARD: Flag(0xE03095, 2),
     LocationNames.BEAN_VALLEY_BOSS_STAR_PIECE: Flag(0xE0308C, 3),
     LocationNames.BELOME_TEMPLE_BOSS_FIGHT: Flag(0xE0308A, 0),
     LocationNames.BELOME_TEMPLE_POSTGAME_BOSS_FIGHT: Flag(0xE03060, 4),
@@ -273,7 +319,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.BOOSTER_TOWER_MARIO_DOLL: Flag(0xE03053, 5),
     LocationNames.BOOSTER_TOWER_CURTAIN_ROOM_BOSS_STAR_PIECE: Flag(0xE03081, 3),
     LocationNames.BOOSTER_TOWER_POSTGAME_BOSS_STAR_PIECE: Flag(0xE03084, 0),
-    LocationNames.BOOSTER_TOWER_KNIFE_GUY_MAXED_OUT_REWARD: Flag(0xE00000, 0),
+    LocationNames.BOOSTER_TOWER_KNIFE_GUY_MAXED_OUT_REWARD: Flag(0xE0308D, 6),
     LocationNames.BOOSTER_TOWER_KNIFE_GUY_REWARD: Flag(0xE03099, 6),
     LocationNames.BOOSTER_TOWER_MASHER_CHEST: Flag(0xE03048, 0),
     LocationNames.BOOSTER_TOWER_POSTGAME_BOSS_FIGHT: Flag(0xE03084, 0),
@@ -308,8 +354,6 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.INNER_FACTORY_FOURTH_BOSS_STAR_PIECE: Flag(0xE0308F, 6),
     LocationNames.INNER_FACTORY_SECOND_BOSS_FIGHT: Flag(0xE03091, 3),
     LocationNames.INNER_FACTORY_SECOND_BOSS_STAR_PIECE: Flag(0xE03091, 3),
-    LocationNames.INNER_FACTORY_THIRD_BOSS_FIGHT: Flag(0xE00000, 0), # Manual catalogue for now.
-    LocationNames.INNER_FACTORY_THIRD_BOSS_STAR_PIECE: Flag(0xE00000, 0), # Manual catalogue for now
     LocationNames.INNER_FACTORY_TOAD_GIFT: Flag(0xE03059, 5),
     LocationNames.MOLEVILLE_MINES_POSTGAME_BOSS_STAR_PIECE: Flag(0xE0307E, 1),
     LocationNames.MOLEVILLE_MINES_SECOND_BOSS_STAR_PIECE: Flag(0xE03056, 3),
@@ -322,14 +366,14 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.KERO_SEWERS_BOSS_FIGHT: Flag(0xE03055, 2),
     LocationNames.KERO_SEWERS_BOSS_STAR_PIECE: Flag(0xE03055, 2),
     LocationNames.LANDS_END_BELOME_TEMPLE_CLOUD_STAR_PIECE: Flag(0xE03081, 4),
-    LocationNames.LANDS_END_SKY_BRIDGE_FREESTANDING_ITEM: Flag(0xE00000, 0), # check with function when remake content is on.
+    LocationNames.LANDS_END_SKY_BRIDGE_FREESTANDING_ITEM: Flag(0xE02D90, 3), # check with function when remake content is on.
     LocationNames.LANDS_END_TROOPA_CLIMB_SUB_12_SECOND_PRIZE: Flag(0xE03094, 7),
     LocationNames.LANDS_END_BELOME_TEMPLE_CLOUD_BOSS_FIGHT: Flag(0xE03081, 4),
     LocationNames.MARRYMORE_ALTAR_CHAPEL_ITEM: Flag(0xE03092, 4),
     LocationNames.MARRYMORE_BOSS_FIGHT: Flag(0xE0304C, 6),
     LocationNames.MARRYMORE_BOSS_STAR_PIECE: Flag(0xE0304C, 6),
     LocationNames.MARRYMORE_POSTGAME_BOSS_STAR_PIECE: Flag(0xE03084, 7),
-    LocationNames.MARRYMORE_CHARACTER_RECRUIT: Flag(0xE0304C, 6),
+    LocationNames.MARRYMORE_CHARACTER_RECRUIT: Flag(0xE03057, 4),
     LocationNames.MARRYMORE_INN_ELDERLY_GUESTS_MAJOR_TIP: Flag(0xE03063, 0),
     LocationNames.MARRYMORE_POSTGAME_BOSS_FIGHT: Flag(0xE03084, 7),
     LocationNames.MARRYMORE_POSTGAME_PRIZE: Flag(0xE03084, 7),
@@ -354,7 +398,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.MOLEVILLE_BUCKET_GIRL: Flag(0xE0304D, 2),
     LocationNames.MOLEVILLE_FIREWORKS_SHOP_FIRST_ITEM: Flag(0xE0305D, 7),
     LocationNames.MOLEVILLE_FIRST_TREASURE_SHOP_ITEM: Flag(0xE03088, 1),
-    LocationNames.MOLEVILLE_MINES_CHARACTER_RECRUIT: Flag(0xE00000, 0),
+    LocationNames.MOLEVILLE_MINES_CHARACTER_RECRUIT: Flag(0xE03056, 3),
     LocationNames.MOLEVILLE_MINES_FIRST_BOSS_FIGHT: Flag(0xE03056, 5),
     LocationNames.MOLEVILLE_MINES_FIRST_BOSS_ITEM: Flag(0xE03056, 5),
     LocationNames.MOLEVILLE_MINES_POSTGAME_BOSS_FIGHT: Flag(0xE0307E, 1),
@@ -362,6 +406,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.MOLEVILLE_MINES_SECOND_BOSS_FIGHT: Flag(0xE03056, 3),
     LocationNames.MOLEVILLE_SECOND_TREASURE_SHOP_ITEM: Flag(0xE03088, 0),
     LocationNames.MOLEVILLE_THIRD_TREASURE_SHOP_ITEM: Flag(0xE03088, 2),
+    LocationNames.MOLEVILLE_MINES_SHY_GUY_CART: Flag(0xE03057, 6),
     LocationNames.MONSTRO_TOWN_SEALED_DOOR_STAR_PIECE: Flag(0xE03093, 4),
     LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_STAR_PIECE: Flag(0xE0305F, 0),
     LocationNames.MONSTRO_TOWN_DOJO_FIRST_FIGHT: Flag(0xE0308A, 2),
@@ -371,7 +416,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.MONSTRO_TOWN_DOJO_PRIZE: Flag(0xE0308A, 5),
     LocationNames.MONSTRO_TOWN_DOJO_SECOND_FIGHT: Flag(0xE0308A, 3),
     LocationNames.MONSTRO_TOWN_DOJO_THIRD_FIGHT: Flag(0xE0308A, 4),
-    LocationNames.MONSTRO_TOWN_FLAG_EXCHANGE_PRIZE: Flag(0xE00000, 0),
+    LocationNames.MONSTRO_TOWN_FLAG_EXCHANGE_PRIZE: Flag(0xE03093, 5),
     LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_BOSS_FIGHT: Flag(0xE0305F, 0),
     LocationNames.MONSTRO_TOWN_POSTGAME_SEALED_DOOR_PRIZE: Flag(0xE0305F, 0),
     LocationNames.MONSTRO_TOWN_SEALED_DOOR_BOSS_FIGHT: Flag(0xE03093, 4),
@@ -380,7 +425,7 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.MONSTRO_TOWN_SUPER_JUMP_SECOND_PRIZE: Flag(0xE03092, 2),
     LocationNames.MUSHROOM_KINGDOM_BOSS_FIGHT: Flag(0xE03082, 0),
     LocationNames.MUSHROOM_KINGDOM_GAMEBOY_KID: Flag(0xE03077, 6),
-    LocationNames.MUSHROOM_KINGDOM_INVASION_FAMILY_RESCUE: Flag(0xE00000, 0), # Manual catalogue for now
+    # LocationNames.MUSHROOM_KINGDOM_INVASION_FAMILY_RESCUE: Flag(0xE00000, 0), # Manual catalogue for now
     LocationNames.MUSHROOM_KINGDOM_INVASION_GUEST_ROOM: Flag(0xE03083, 0),
     LocationNames.MUSHROOM_KINGDOM_SHOP_FREE_ITEM: Flag(0xE03082, 3),
     LocationNames.MUSHROOM_KINGDOM_SHOP_RARE_FROG_COIN_EXCHANGE: Flag(0xE03089, 4),
@@ -389,9 +434,9 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.MUSHROOM_WAY_BOSS_FIGHT: Flag(0xE03052, 6),
     LocationNames.MUSHROOM_WAY_BOSS_REWARD: Flag(0xE03052, 6),
     LocationNames.MUSHROOM_WAY_CHARACTER_RECRUIT: Flag(0xE03052, 6),
-    LocationNames.MUSHROOM_WAY_FIRST_TOAD_REWARD: Flag(0xF57052, 4),
-    LocationNames.MUSHROOM_WAY_LEFT_FREESTANDING_ITEM: Flag(0xE00000, 0), # check with function when remake content is on
-    LocationNames.MUSHROOM_WAY_RIGHT_FREESTANDING_ITEM: Flag(0xE00000, 0), # same
+    LocationNames.MUSHROOM_WAY_FIRST_TOAD_REWARD: Flag(0xE03052, 4),
+    LocationNames.MUSHROOM_WAY_LEFT_FREESTANDING_ITEM: Flag(0xE02DC2, 7), # check with function when remake content is on
+    LocationNames.MUSHROOM_WAY_RIGHT_FREESTANDING_ITEM: Flag(0xE02DC3, 0), # same
     LocationNames.MUSHROOM_WAY_SECOND_TOAD_REWARD: Flag(0xE03052, 5),
     LocationNames.MUSHROOM_WAY_BOSS_STAR_PIECE: Flag(0xE03052, 6),
     LocationNames.NIMBUS_CASTLE_GIANT_EGG_BOSS_FIGHT: Flag(0xE0305F, 5),
@@ -452,8 +497,20 @@ set_to_check_locations: dict[LocationNames, Flag] = {
     LocationNames.YOSTER_ISLE_FIRST_RACE_PRIZE_ITEM_2: Flag(0xE03085, 3),
     LocationNames.YOSTER_ISLE_FIRST_RACE_PRIZE_ITEM_3: Flag(0xE03085, 3),
     LocationNames.YOSTER_ISLE_RACE_STARTING_COOKIES: Flag(0xE0308D, 7),
+    LocationNames.MOLEVILLE_MINES_TRAMPOLINE_BANDIT: Flag(0xE03057, 0),
+    LocationNames.MOLEVILLE_MINES_LEFT_BANDIT: Flag(0xE03056, 6),
+    LocationNames.MOLEVILLE_MINES_RIGHT_BANDIT: Flag(0xE03056, 7),
 }
 
 booster_hill_counter = 0xE030B1
 marrymore_suite_counter = 0xE030D7 # check against necessary stays put somewhere in ROM
+fireworks_counter = 0xE030EA
+wedding_gear_counter = 0xE030B2
 
+npc_base = 0xE02D20
+
+mushroom_kingdom_invasion_family = [
+    Flag(0xE02E85, 4),
+    Flag(0xE02E85, 5),
+    Flag(0xE02E85, 7)
+]

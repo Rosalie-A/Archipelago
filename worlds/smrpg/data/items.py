@@ -164,7 +164,6 @@ remake_unique_item_data: list[ItemData] = [
     ItemData(ItemNames.ENDURING_BROOCH, 73),
     ItemData(ItemNames.TEAMWORK_BAND, 95),
     ItemData(ItemNames.SAGE_STICK, 37),
-    ItemData(ItemNames.CRYSTAL_SHARD, 149),
 ]
 
 key_item_data: list[ItemData] = [
@@ -195,18 +194,18 @@ key_item_data: list[ItemData] = [
     ItemData(ItemNames.REGULAR_FIREWORKS, 172),
     ItemData(ItemNames.PROGRESSIVE_FIREWORKS, 178),
     ItemData(ItemNames.BRIGHT_CARD, 174),
-    ItemData(ItemNames.SHOES, 230),
-    ItemData(ItemNames.BROOCH, 231),
-    ItemData(ItemNames.RING, 232),
-    ItemData(ItemNames.CROWN, 233),
-    ItemData(ItemNames.GOLD_PAINT, 234),
-    ItemData(ItemNames.MARIO_DOLL, 235),
-    ItemData(ItemNames.RACE_COOKIES, 236),
+    ItemData(ItemNames.SHOES, 167),
+    ItemData(ItemNames.BROOCH, 168),
+    ItemData(ItemNames.RING, 169),
+    ItemData(ItemNames.CROWN, 170),
+    ItemData(ItemNames.GOLD_PAINT, 164),
+    ItemData(ItemNames.MARIO_DOLL, 133),
 ]
 
 remake_key_item_data: list[ItemData] =  [
     ItemData(ItemNames.STAY_VOUCHER, 173),
     ItemData(ItemNames.EXTRA_SHINY_STONE, 139),
+    ItemData(ItemNames.CRYSTAL_SHARD, 149),
 ]
 
 character_base_id: int = 1000
@@ -248,6 +247,8 @@ spell_item_data: list[ItemData] = [
     ItemData(ItemNames.SNOWY, 2025),
     ItemData(ItemNames.STAR_RAIN, 2026),
 ]
+
+spell_id_lookup = {spell.name: spell.game_id - spell_base_id for spell in spell_item_data}
 
 other_item_data: list[ItemData] = [
     ItemData(ItemNames.STAR_PIECE, 3000),
@@ -370,5 +371,174 @@ treasure_seller_banned_items = [
     ItemNames.SECOND_MIMIC_LAUNCHER,
     ItemNames.THIRD_MIMIC_LAUNCHER,
     ItemNames.RECOVERY_MUSHROOM,
-    ItemNames.SLOTS
+    ItemNames.SLOTS,
+    ItemNames.FLOWER
 ]
+
+consumable_items = [
+    ItemNames.MUSHROOM,
+    ItemNames.MID_MUSHROOM,
+    ItemNames.MAX_MUSHROOM,
+    ItemNames.HONEY_SYRUP,
+    ItemNames.MAPLE_SYRUP,
+    ItemNames.ROYAL_SYRUP,
+    ItemNames.PICK_ME_UP,
+    ItemNames.ABLE_JUICE,
+    ItemNames.BRACER,
+    ItemNames.ENERGIZER,
+    ItemNames.YOSHI_ADE,
+    ItemNames.RED_ESSENCE,
+    ItemNames.KEROKERO_COLA,
+    ItemNames.YOSHI_COOKIE,
+    ItemNames.PURE_WATER,
+    ItemNames.SLEEPY_BOMB,
+    ItemNames.BAD_MUSHROOM,
+    ItemNames.FIRE_BOMB,
+    ItemNames.ICE_BOMB,
+    ItemNames.FLOWER_TAB,
+    ItemNames.FLOWER_JAR,
+    ItemNames.FLOWER_BOX,
+    ItemNames.YOSHI_CANDY,
+    ItemNames.FROGGIE_DRINK,
+    ItemNames.MUKU_COOKIE,
+    ItemNames.ELIXIR,
+    ItemNames.MEGALIXIR,
+    ItemNames.SEE_YA,
+    ItemNames.GOODIE_BAG,
+    ItemNames.EARLIER_TIMES,
+    ItemNames.FRESHEN_UP,
+    ItemNames.ROCK_CANDY,
+    ItemNames.FRIGHT_BOMB,
+    ItemNames.LUCKY_JEWEL,
+    ItemNames.CRYSTALLINE,
+    ItemNames.POWER_BLAST,
+    ItemNames.WILT_SHROOM,
+    ItemNames.ROTTEN_MUSH,
+    ItemNames.MOLDY_MUSH,
+    ItemNames.STAR_EGG,
+    ItemNames.MYSTERY_EGG,
+    ItemNames.LAMBS_LURE,
+    ItemNames.SHEEP_ATTACK,
+    ItemNames.PROGRESSIVE_EGG,
+    ItemNames.MUSHROOM_2
+]
+
+gear_items = [
+    ItemNames.HAMMER,
+    ItemNames.FROGGIESTICK,
+    ItemNames.NOK_NOK_SHELL,
+    ItemNames.PUNCH_GLOVE,
+    ItemNames.FINGER_SHOT,
+    ItemNames.CYMBALS,
+    ItemNames.CHOMP,
+    ItemNames.MASHER,
+    ItemNames.CHOMP_SHELL,
+    ItemNames.SUPER_HAMMER,
+    ItemNames.HAND_GUN,
+    ItemNames.WHOMP_GLOVE,
+    ItemNames.SLAP_GLOVE,
+    ItemNames.TROOPA_SHELL,
+    ItemNames.PARASOL,
+    ItemNames.HURLY_GLOVES,
+    ItemNames.DOUBLE_PUNCH,
+    ItemNames.RIBBIT_STICK,
+    ItemNames.SPIKED_LINK,
+    ItemNames.MEGA_GLOVE,
+    ItemNames.WAR_FAN,
+    ItemNames.HAND_CANNON,
+    ItemNames.STICKY_GLOVE,
+    ItemNames.ULTRA_HAMMER,
+    ItemNames.SUPER_SLAP,
+    ItemNames.DRILL_CLAW,
+    ItemNames.STAR_GUN,
+    ItemNames.SONIC_CYMBAL,
+    ItemNames.LAZY_SHELL_WEAPON,
+    ItemNames.FRYING_PAN,
+    ItemNames.WONDER_CHOMP,
+    ItemNames.STELLA_0_2_3,
+    ItemNames.SAGE_STICK,
+    ItemNames.LUCKY_HAMMER,
+    ItemNames.SHIRT,
+    ItemNames.PANTS,
+    ItemNames.THICK_SHIRT,
+    ItemNames.THICK_PANTS,
+    ItemNames.MEGA_SHIRT,
+    ItemNames.MEGA_PANTS,
+    ItemNames.WORK_PANTS,
+    ItemNames.MEGA_CAPE,
+    ItemNames.HAPPY_SHIRT,
+    ItemNames.HAPPY_PANTS,
+    ItemNames.HAPPY_CAPE,
+    ItemNames.HAPPY_SHELL,
+    ItemNames.POLKA_DRESS,
+    ItemNames.SAILOR_SHIRT,
+    ItemNames.SAILOR_PANTS,
+    ItemNames.SAILOR_CAPE,
+    ItemNames.NAUTICA_DRESS,
+    ItemNames.COURAGE_SHELL,
+    ItemNames.FUZZY_SHIRT,
+    ItemNames.FUZZY_PANTS,
+    ItemNames.FUZZY_CAPE,
+    ItemNames.FUZZY_DRESS,
+    ItemNames.FIRE_SHIRT,
+    ItemNames.FIRE_PANTS,
+    ItemNames.FIRE_CAPE,
+    ItemNames.FIRE_SHELL,
+    ItemNames.FIRE_DRESS,
+    ItemNames.HERO_SHIRT,
+    ItemNames.PRINCE_PANTS,
+    ItemNames.STAR_CAPE,
+    ItemNames.HEAL_SHELL,
+    ItemNames.ROYAL_DRESS,
+    ItemNames.SUPER_SUIT,
+    ItemNames.LAZY_SHELL_ARMOR,
+    ItemNames.ZOOM_SHOES,
+    ItemNames.SAFETY_BADGE,
+    ItemNames.JUMP_SHOES,
+    ItemNames.SAFETY_RING,
+    ItemNames.AMULET,
+    ItemNames.SCROOGE_RING,
+    ItemNames.EXP_BOOSTER,
+    ItemNames.ATTACK_SCARF,
+    ItemNames.RARE_SCARF,
+    ItemNames.BTUB_RING,
+    ItemNames.ANTIDOTE_PIN,
+    ItemNames.WAKE_UP_PIN,
+    ItemNames.FEARLESS_PIN,
+    ItemNames.TRUEFORM_PIN,
+    ItemNames.COIN_TRICK,
+    ItemNames.GHOST_MEDAL,
+    ItemNames.JINX_BELT,
+    ItemNames.FEATHER,
+    ItemNames.TROOPA_PIN,
+    ItemNames.SIGNAL_RING,
+    ItemNames.QUARTZ_CHARM,
+    ItemNames.TEAMWORK_BAND,
+    ItemNames.ENDURING_BROOCH
+]
+
+key_items = [item.name for item in [*key_item_data, *remake_key_item_data]]
+
+spell_items = [item.name for item in spell_item_data]
+
+coins_items = {
+    ItemNames.COINS_5: 5,
+    ItemNames.COINS_8: 8,
+    ItemNames.COINS_10: 10,
+    ItemNames.COINS_20: 20,
+    ItemNames.COINS_50: 50,
+    ItemNames.COINS_100: 100,
+    ItemNames.COINS_150: 150
+}
+
+frog_coins_items = {
+    ItemNames.FROG_COIN: 1,
+    ItemNames.FROG_COIN_2: 2,
+    ItemNames.FROG_COIN_3: 3,
+    ItemNames.FROG_COIN_10: 10,
+    ItemNames.FROG_COIN_20: 20
+}
+
+card_items = [ItemNames.ALTO_CARD, ItemNames.TENOR_CARD, ItemNames.SOPRANO_CARD, ItemNames.PROGRESSIVE_CARD]
+fireworks_items = [ItemNames.CARBO_COOKIE, ItemNames.REGULAR_FIREWORKS, ItemNames.SHINY_STONE, ItemNames.PROGRESSIVE_FIREWORKS]
+wedding_gear_items = [ItemNames.SHOES, ItemNames.CROWN, ItemNames.RING, ItemNames.BROOCH]

@@ -56,3 +56,12 @@ class ChestLocation(SMRPGLocation):
 
 class EXPStarLocation(ChestLocation):
     pass
+
+class FreestandingLocation(SMRPGLocation):
+    pass
+
+class RemakeFreestandingLocation(FreestandingLocation):
+    pass
+
+class StartingLocation(SMRPGLocation):
+    pass

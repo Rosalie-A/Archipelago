@@ -13,8 +13,8 @@ def get_vanilla_pool(options: SMRPGOptions):
         ItemNames.FLOWER: 16,
         ItemNames.FLOWER_TAB: 11,
         ItemNames.RECOVERY_MUSHROOM: 26,
-        ItemNames.NOTHING: 1,
-        ItemNames.FROG_COIN: 65,
+        ItemNames.NOTHING: 0,
+        ItemNames.FROG_COIN: 66,
         ItemNames.COINS_10: 34,
         ItemNames.PICK_ME_UP: 3,
         ItemNames.KEROKERO_COLA: 9,
@@ -72,7 +72,7 @@ def get_vanilla_pool(options: SMRPGOptions):
     remake_pool = dict()
     for item in remake_items:
         if item.name not in return_pool.keys():
-            remake_pool[item] = 1
+            remake_pool[item.name] = 1
     if options.enable_remake_content:
         return_pool.update(remake_pool)
     return return_pool

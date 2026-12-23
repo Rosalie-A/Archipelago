@@ -28,7 +28,7 @@ def get_flagstring(options: "SMRPGOptions", world: "SMRPGWorld"):
 
 def get_recruitment_flags(options: "SMRPGOptions", world: "SMRPGWorld"):
     shuffle_characters = f"rchars"
-    max_characters = f"{options.max_characters.value}"
+    max_characters = f"max:{options.max_characters.value}"
     allow_ally_switching = "allyswap"
     character_values = {
         "Bowser": 1,
@@ -109,7 +109,7 @@ def get_item_shuffle_flags(options: "SMRPGOptions"):
     doll = "doll" if options.shuffle_mario_doll else ""
     cookies = "cookies" if options.shuffle_cookies else ""
     fireworks_list = ["vanilla", "shuffle_one", "progressive"]
-    fireworks = fireworks_list[options.fireworks_trade_sequence.value]
+    fireworks = f"fireworks:{fireworks_list[options.fireworks_trade_sequence.value]}"
     flags_list = [
         shuffle_items, item_quality, exp_stars,
         hill_flowers, mimics, slots, beetlemania,
@@ -132,7 +132,7 @@ def get_behavior_category(options: "SMRPGOptions"):
     replace = "replace" if options.replace_worst_items else ""
     fake = "fake" if options.randomize_poison_mushroom_effect else ""
     exp_list = ["vanilla", "stars", "bosses", "none"]
-    exp = exp_list[options.exp_multiplier.value]
+    exp = f"xpstar:{exp_list[options.exp_multiplier.value]}"
     lotw = f"gg:{options.look_the_other_way_threshold.value}"
     kg_1 = f"kg:{options.knife_guy_threshold.value}"
     kg_2 = f"kg2:{options.knife_guy_fixed_prize_threshold.value}"
@@ -152,7 +152,7 @@ def get_behavior_category(options: "SMRPGOptions"):
 def get_area_flags(options: "SMRPGOptions"):
     bandits_list = ["mallow", "mushroom_way", "hammer_bro", "open"]
     bandits = bandits_list[options.bandits_way_gate.value]
-    bandits = f"bg:{bandits}"
+    bandits = f"bw:{bandits}"
     kero_list = ["mallow", "mack", "kingdom", "rfc", "open"]
     kero = kero_list[options.kero_sewers_gate.value]
     kero = f"ks:{kero}"
@@ -179,7 +179,7 @@ def get_area_flags(options: "SMRPGOptions"):
     sea = f"sea:{sea}"
     lands_end_list = ["star_5", "elder", "yaridovich", "seaside", "open"]
     lands_end = lands_end_list[options.lands_end_gate.value]
-    lands_end = f"lands:{lands_end}"
+    lands_end = f"land:{lands_end}"
     temple_list = ["key", "open"]
     temple = temple_list[options.belome_temple_gate.value]
     temple = f"tmpl:{temple}"

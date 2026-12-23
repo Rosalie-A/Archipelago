@@ -20,16 +20,31 @@ class SMRPGPatchExtension(APPatchExtension):
         from . import importer
         from randomizer.main import create # noqa
         from randomizer.types.settings import Settings # noqa
-        from randomizer.logic.mappings import _compute_check_bit_mapping # noqa
+        from randomizer.logic.mappings import _compute_npc_presence_mapping # noqa
         settings = Settings()
+        print(patch_dict["Flagstring"])
         settings.set_from_flag_string(patch_dict["Flagstring"])
+        print(settings.get_flag_string())
         settings.ap_plando = True
         settings.placements = patch_dict
         new_world = create(patch_dict["Seed"], settings, lambda text, value: print(text, value))
-        new_mapping = _compute_check_bit_mapping(new_world)
-        new_chest_mapping = new_mapping[0]
-        for key, value in new_chest_mapping.items():
-            print(f"  {key}: Flag({hex(value[0]).upper().replace("X", "x")}, {value[1]}),")
+        # new_mapping = _compute_check_bit_mapping(new_world)
+        # new_chest_mapping = new_mapping[0]
+        # for key, value in new_chest_mapping.items():
+        #     print(f"  {key}: Flag({hex(value[0]).upper().replace("X", "x")}, {value[1]}),")
+        # new_mapping = _compute_npc_presence_mapping(new_world)
+        # new_chest_mapping = new_mapping[0]
+        # for key, value in new_chest_mapping.items():
+        #     print(f"  {key}: Flag({hex(value[0]).upper().replace("X", "x")}, {value[1]}),")
+        # cumulative = 0
+        # room_bit_offsets: dict[int, int] = {}
+        # for room_id in range(len(new_world.rooms._rooms)):
+        #     room_bit_offsets[room_id] = cumulative
+        #     room = new_world.rooms._rooms[room_id]
+        #     count = len(room.objects) if room is not None else 0
+        #     cumulative += count
+
+
         result = new_world.get_patch()
         rom_data = bytearray(rom)
         for address, data in result._data.items():
