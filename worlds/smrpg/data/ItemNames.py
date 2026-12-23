@@ -301,28 +301,28 @@ class ItemNames(StrEnum):
     COINS_100 = "100 Coins"
     COINS_150 = "150 Coins"
 
-# from worlds.smrpg import importer
-#
-# from randomizer.logic.progression import prizes # noqa
-# import inspect
-#
-# members = inspect.getmembers(prizes)
-# print("item_name_lookup = {")
-# for member in members:
-#
-#     member_contents = inspect.getmembers(member[1])
-#     for content in member_contents:
-#         if content[0] == "_formation":
-#             if content[1] is not None and hasattr(member[1], "_text"):
-#                 #words = re.split(r'(?=[A-Z 0-9])', member[0])
-#                 #words = [word.title() for word in words]
-#                 #id_name = "".join(words).strip()
-#                 item_name = member[1]._text
-#                 if item_name == "Birdo":
-#                     item_name = "Birdetta"
-#                 item_name = item_name.replace("&", "and")
-#                 print(f"    ItemNames.{ItemNames(item_name).name}: \"{member[0]}\",")
-# print("}")
+from worlds.smrpg import importer
+
+from randomizer.logic.progression import prizes # noqa
+import inspect
+
+members = inspect.getmembers(prizes)
+print("item_name_lookup = {")
+for member in members:
+
+    member_contents = inspect.getmembers(member[1])
+    for content in member_contents:
+        if content[0] == "_formation":
+            if content[1] is not None and hasattr(member[1], "_text"):
+                #words = re.split(r'(?=[A-Z 0-9])', member[0])
+                #words = [word.title() for word in words]
+                #id_name = "".join(words).strip()
+                item_name = member[1]._text
+                if item_name == "Birdo":
+                    item_name = "Birdetta"
+                item_name = item_name.replace("&", "and")
+                print(f"    ItemNames.{ItemNames(item_name).name}: \"{member[0]}\",")
+print("}")
 
 item_name_lookup = {
     ItemNames.ABLE_JUICE: "AbleJuicePrize",

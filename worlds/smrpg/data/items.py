@@ -164,6 +164,7 @@ remake_unique_item_data: list[ItemData] = [
     ItemData(ItemNames.ENDURING_BROOCH, 73),
     ItemData(ItemNames.TEAMWORK_BAND, 95),
     ItemData(ItemNames.SAGE_STICK, 37),
+    ItemData(ItemNames.CRYSTAL_SHARD, 149),
 ]
 
 key_item_data: list[ItemData] = [
@@ -194,12 +195,13 @@ key_item_data: list[ItemData] = [
     ItemData(ItemNames.REGULAR_FIREWORKS, 172),
     ItemData(ItemNames.PROGRESSIVE_FIREWORKS, 178),
     ItemData(ItemNames.BRIGHT_CARD, 174),
-    ItemData(ItemNames.SHOES, 167),
-    ItemData(ItemNames.BROOCH, 168),
-    ItemData(ItemNames.RING, 169),
-    ItemData(ItemNames.CROWN, 170),
-    ItemData(ItemNames.GOLD_PAINT, 164),
-    ItemData(ItemNames.MARIO_DOLL, 133),
+    ItemData(ItemNames.SHOES, 230),
+    ItemData(ItemNames.BROOCH, 231),
+    ItemData(ItemNames.RING, 232),
+    ItemData(ItemNames.CROWN, 233),
+    ItemData(ItemNames.GOLD_PAINT, 234),
+    ItemData(ItemNames.MARIO_DOLL, 235),
+    ItemData(ItemNames.RACE_COOKIES, 236),
 ]
 
 remake_key_item_data: list[ItemData] =  [

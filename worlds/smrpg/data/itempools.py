@@ -1,20 +1,35 @@
 from collections import Counter
 
+<<<<<<< HEAD
 from ..Options import SMRPGOptions
 from .ItemNames import ItemNames
 from .items import unique_item_data, key_item_data, spell_item_data, ItemData, \
     remake_unique_item_data, remake_key_item_data
+=======
+from worlds.smrpg import SMRPGOptions
+from worlds.smrpg.data.ItemNames import ItemNames
+from worlds.smrpg.data.items import unique_item_data, key_item_data, character_item_data, spell_item_data, ItemData, \
+    remake_unique_item_data, remake_key_item_data, boss_item_data, remake_boss_item_data
+>>>>>>> f5a3da50f3059c9490f8e9bf4e8ae8d69eb78cac
 
 def get_vanilla_pool(options: SMRPGOptions):
     vanilla_dict = {
         ItemNames.MUSHROOM: 6,
         ItemNames.COINS_5: 5,
         #ItemNames.FLOWER: 69,
+<<<<<<< HEAD
         ItemNames.FLOWER: 16,
         ItemNames.FLOWER_TAB: 11,
         ItemNames.RECOVERY_MUSHROOM: 26,
         ItemNames.NOTHING: 0,
         ItemNames.FROG_COIN: 66,
+=======
+        ItemNames.FLOWER: 12,
+        ItemNames.FLOWER_TAB: 11,
+        ItemNames.RECOVERY_MUSHROOM: 26,
+        ItemNames.NOTHING: 1,
+        ItemNames.FROG_COIN: 65,
+>>>>>>> f5a3da50f3059c9490f8e9bf4e8ae8d69eb78cac
         ItemNames.COINS_10: 34,
         ItemNames.PICK_ME_UP: 3,
         ItemNames.KEROKERO_COLA: 9,
@@ -76,18 +91,3 @@ def get_vanilla_pool(options: SMRPGOptions):
     if options.enable_remake_content:
         return_pool.update(remake_pool)
     return return_pool
-
-# from worlds.smrpg import importer
-#
-# from randomizer.logic.progression import prizes # noqa
-# from randomizer.types.prize import StandardPrize # noqa
-# import inspect
-#
-# members = inspect.getmembers(prizes)
-# for member in members:
-#     if not "Prize" in member[0]:
-#         continue
-#     member_contents = inspect.getmembers(member[1])
-#     member_names = [member_content[0] for member_content in member_contents]
-#     if "_nickname" not in member_names:
-#         print(member[0])
